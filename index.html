@@ -1,0 +1,2232 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>FEITO DA MARCA — Matrizes de bordado, vetores, estampas e diagramação</title>
+<meta name="description" content="Loja de recursos digitais e serviços de design: matrizes de bordado, arquivos vetoriais, estampas e diagramação.">
+<meta property="og:title" content="FEITO DA MARCA">
+<meta property="og:description" content="Ideias boas merecem virar marca.">
+<meta property="og:type" content="website">
+
+<meta name="theme-color" content="#F4F0E6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===== TOKENS ===== */
+/* FEITO DA MARCA — TOKENS DE DESIGN
+ * Única fonte de verdade da identidade visual. Para mudar cores, fontes, espaços
+ * ou bordas do site inteiro (loja e admin), altere apenas este arquivo.
+ */
+:root {
+  /* ---------- Paleta oficial ---------- */
+  --c-lime: #C9FF2E;
+  --c-black: #090909;
+  --c-paper: #F4F0E6;
+  --c-pink: #FF4FA3;
+  /* Tons derivados do off-white (não são cores novas) */
+  --c-paper-2: #EAE5D6;
+  --c-paper-3: #FBF9F3;
+
+  /* ---------- Papéis semânticos ---------- */
+  --bg: var(--c-paper);          /* fundo predominante */
+  --bg-soft: var(--c-paper-2);   /* áreas de apoio */
+  --bg-raised: var(--c-paper-3); /* campos e superfícies claras */
+  --ink: var(--c-black);         /* texto, estrutura, contraste */
+  --ink-soft: rgba(9, 9, 9, .66);
+  --ink-faint: rgba(9, 9, 9, .42);
+  --on-ink: var(--c-paper);      /* texto sobre preto */
+  --accent: var(--c-lime);       /* chamadas, botões, destaques */
+  --accent-ink: var(--c-black);  /* texto sobre o destaque */
+  --spot: var(--c-pink);         /* detalhes pontuais */
+  --focus: var(--c-black);
+  --danger: #B3123F;
+
+  /* ---------- Bordas ---------- */
+  --line: rgba(9, 9, 9, .14);
+  --line-strong: var(--c-black);
+  --bw: 2px;
+  --bw-strong: 3px;
+
+  /* ---------- Tipografia ---------- */
+  --font-display: "Onest", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-body: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+  --fw-black: 900;
+  --lh-tight: .92;
+  --lh-snug: 1.15;
+  --lh-body: 1.5;
+  --ls-display: -.035em;
+  --ls-caps: .08em;
+  --fs-2xs: .6875rem;
+  --fs-xs: .8125rem;
+  --fs-sm: .9375rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: clamp(1.5rem, 3vw, 2rem);
+  --fs-2xl: clamp(2rem, 5.2vw, 3.75rem);
+  --fs-3xl: clamp(2.6rem, 7vw, 5.5rem);
+  --fs-hero: clamp(3rem, 10.2vw, 9.2rem);
+
+  /* ---------- Espaços ---------- */
+  --sp-1: .25rem;
+  --sp-2: .5rem;
+  --sp-3: .75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 5rem;
+  --sp-9: 8rem;
+  --gutter: clamp(1rem, 3.2vw, 2.5rem);
+  --wrap: 1440px;
+  --grid-gap: clamp(.75rem, 1.6vw, 1.5rem);
+
+  /* ---------- Formas ---------- */
+  --r-sm: 0;
+  --r-md: 0;
+  --r-lg: 0;
+  --r-pill: 0;
+  --r-leaf: 0;      /* canto orgânico das capas */
+  --r-arch: 0;   /* arco */
+
+  /* ---------- Movimento e elevação ---------- */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: .14s;
+  --t-base: .28s;
+  --shadow-pop: 8px 8px 0 var(--c-pink);
+  --touch: 44px;
+}
+
+/* ===== LOJA ===== */
+/* FEITO DA MARCA — estilos da loja. Cores, fontes, espaços e formas vêm de css/tokens.css */
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--fs-md);line-height:var(--lh-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
+.on-dark :focus-visible,.on-dark:focus-visible{outline-color:var(--accent)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:var(--sp-2);top:-60px;background:var(--ink);color:var(--on-ink);padding:var(--sp-3) var(--sp-4);z-index:200;border-radius:var(--r-pill)}
+.skip:focus{top:var(--sp-2)}
+.muted{color:var(--ink-faint)}
+.display{font-family:var(--font-display);font-weight:var(--fw-black);letter-spacing:var(--ls-display);line-height:var(--lh-tight);text-transform:uppercase}
+.eyebrow{display:inline-flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-xs);font-weight:var(--fw-bold);letter-spacing:var(--ls-caps);text-transform:uppercase}
+.eyebrow::before{content:"";width:.7em;height:.7em;border-radius:50%;background:var(--spot)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+main{outline:none;min-height:60vh}
+
+/* ===== Botões ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--touch);padding:0 var(--sp-5);background:var(--ink);color:var(--on-ink);border:var(--bw) solid var(--ink);border-radius:var(--r-pill);font-weight:var(--fw-bold);font-size:var(--fs-sm);text-decoration:none;text-transform:uppercase;letter-spacing:.04em;transition:background var(--t-fast),color var(--t-fast),transform var(--t-fast) var(--ease)}
+.btn:hover{background:var(--accent);color:var(--accent-ink)}
+.btn:active{transform:scale(.98)}
+.btn--lime{background:var(--accent);color:var(--accent-ink)}
+.btn--lime:hover{background:var(--ink);color:var(--on-ink)}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--on-ink)}
+.btn--sm{min-height:38px;padding:0 var(--sp-4);font-size:var(--fs-2xs)}
+.btn--block{width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.link-btn{background:none;border:0;padding:var(--sp-2);font-weight:var(--fw-bold);text-decoration:underline;text-underline-offset:3px}
+.link-more{font-weight:var(--fw-bold);font-size:var(--fs-sm);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px}
+.link-more:hover{background:var(--accent)}
+
+/* ===== Cabeçalho ===== */
+.topbar{background:var(--ink);color:var(--on-ink);font-size:var(--fs-xs);display:flex;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-2) var(--gutter)}
+.topbar a{opacity:.55;text-decoration:none}
+.topbar a:hover{opacity:1;color:var(--accent)}
+.header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:var(--bw) solid var(--line)}
+.header__row{max-width:var(--wrap);margin:0 auto;display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3) var(--gutter)}
+.logo{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;flex:0 0 auto}
+.brand{width:auto}
+.brand--full{aspect-ratio:381.66/108.23}
+.brand--type{aspect-ratio:196.58/77.39}
+.logo__full{display:none}
+.logo .brand{height:34px}
+.nav{display:none}
+.nav a{display:inline-flex;align-items:center;gap:var(--sp-2);font-weight:var(--fw-bold);font-size:var(--fs-sm);text-decoration:none;padding:.45rem .85rem;border-radius:var(--r-pill);transition:background var(--t-fast)}
+.nav a:hover{background:var(--bg-soft)}
+.nav a.is-active{background:var(--accent)}
+.count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:var(--r-pill);background:var(--ink);color:var(--accent);font-size:var(--fs-2xs);font-style:normal;font-weight:var(--fw-bold)}
+.count--cart{position:absolute;top:-4px;right:-4px;background:var(--spot);color:var(--c-black);min-width:22px;height:22px}
+.icon-btn{position:relative;display:inline-grid;place-items:center;width:var(--touch);height:var(--touch);border:var(--bw) solid var(--ink);border-radius:50%;background:transparent;text-decoration:none;transition:background var(--t-fast),color var(--t-fast)}
+.icon-btn:hover{background:var(--accent)}
+.cart-btn{background:var(--ink);color:var(--on-ink);margin-left:auto}
+.cart-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fav-link{display:none}
+.search{display:flex;align-items:center;background:var(--bg-raised);border:var(--bw) solid var(--ink);border-radius:var(--r-pill);padding:3px 3px 3px var(--sp-4)}
+.search input{flex:1;min-width:0;border:0;background:transparent;height:38px;outline:none;font-size:var(--fs-md)}
+.search input::placeholder{color:var(--ink-faint)}
+.search button{flex:0 0 38px;width:38px;height:38px;border:0;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
+.search button:hover{background:var(--ink);color:var(--accent)}
+.search:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.search--header{display:none;flex:1;max-width:440px}
+.search--mobile{margin:0 var(--gutter) var(--sp-3)}
+
+/* Menu móvel */
+.nav.is-open{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:var(--header-h,108px);bottom:0;background:var(--bg);padding:var(--sp-5) var(--gutter);overflow:auto;z-index:60}
+.nav.is-open a{font-family:var(--font-display);font-weight:var(--fw-black);font-size:clamp(2rem,10vw,3.4rem);letter-spacing:var(--ls-display);text-transform:uppercase;line-height:1.05;padding:.5rem 0;border-radius:0;border-bottom:var(--bw) solid var(--line);justify-content:space-between}
+.nav.is-open a.is-active{background:transparent;color:var(--ink);box-shadow:inset 0 -.32em 0 var(--accent)}
+
+/* ===== Seções ===== */
+.section{padding-top:clamp(2.5rem,6vw,5rem)}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-5)}
+.sec-head h2{font-family:var(--font-display);font-weight:var(--fw-black);font-size:var(--fs-2xl);line-height:var(--lh-tight);letter-spacing:var(--ls-display);text-transform:uppercase}
+.sec-head sup{font-size:.34em;font-weight:var(--fw-bold);letter-spacing:0;color:var(--ink-soft);margin-left:.4em;vertical-align:top;position:relative;top:.3em}
+
+/* ===== Preço e etiquetas ===== */
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-2)}
+.price__now{font-weight:var(--fw-black);font-size:var(--fs-lg);letter-spacing:-.02em}
+.price s{color:var(--ink-faint);font-size:var(--fs-xs)}
+.price--lg .price__now{font-size:clamp(2.4rem,6vw,3.6rem);line-height:1}
+.price--lg s{font-size:var(--fs-lg)}
+.tags{position:absolute;left:var(--sp-2);top:var(--sp-2);display:flex;flex-direction:column;gap:var(--sp-1);align-items:flex-start;z-index:2}
+.tag{display:inline-block;font-size:var(--fs-2xs);font-weight:var(--fw-bold);letter-spacing:.06em;padding:3px 9px;border-radius:var(--r-pill);background:var(--ink);color:var(--on-ink);text-transform:uppercase}
+.tag--new{background:var(--accent);color:var(--accent-ink)}
+.tag--sale{background:var(--spot);color:var(--c-black)}
+.tag--free{background:var(--ink);color:var(--accent)}
+.pill{display:inline-block;padding:3px 12px;border:var(--bw) solid var(--ink);border-radius:var(--r-pill);font-size:var(--fs-xs);font-weight:var(--fw-bold)}
+
+/* ===== Card de produto ===== */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-5) var(--grid-gap)}
+.card{position:relative;display:flex;flex-direction:column;min-width:0}
+.card__media{position:relative;display:block;background:var(--bg-soft);border-radius:var(--r-leaf);overflow:hidden;transition:transform var(--t-base) var(--ease),box-shadow var(--t-base)}
+.card__media>a{display:block;width:100%;height:100%}
+.card__media img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .5s var(--ease)}
+.card:hover .card__media{box-shadow:var(--shadow-pop)}
+.card:hover .card__media img{transform:scale(1.04)}
+.fav{position:absolute;right:var(--sp-2);top:var(--sp-2);width:var(--touch);height:var(--touch);display:grid;place-items:center;border:0;border-radius:50%;background:var(--bg);padding:0;z-index:2;transition:background var(--t-fast),transform var(--t-fast) var(--ease)}
+.fav svg{fill:none;stroke:var(--ink);stroke-width:2.2}
+.fav:hover{background:var(--accent);transform:scale(1.06)}
+.fav[aria-pressed="true"]{background:var(--spot)}
+.fav[aria-pressed="true"] svg{fill:var(--ink)}
+.card__body{display:flex;flex-direction:column;gap:2px;padding:var(--sp-3) 2px 0;flex:1}
+.card__cat{font-size:var(--fs-2xs);font-weight:var(--fw-bold);text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--ink-faint)}
+.card__title{font-size:var(--fs-md);line-height:var(--lh-snug);font-weight:var(--fw-bold);letter-spacing:-.01em}
+.card__title a{text-decoration:none}
+.card__title a:hover{text-decoration:underline;text-underline-offset:3px}
+.card__by{font-size:var(--fs-xs);color:var(--ink-soft);margin-bottom:var(--sp-2)}
+.card__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2);margin-top:auto}
+
+/* Grade editorial (destaques) */
+.grid--feature .card:first-child{grid-column:span 2}
+.grid--rank{counter-reset:rank}
+.grid--rank .card{counter-increment:rank}
+.grid--rank .card__media::after{content:counter(rank,decimal-leading-zero);position:absolute;left:var(--sp-2);bottom:var(--sp-2);width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:var(--fw-black);font-size:var(--fs-sm)}
+
+/* Trilho horizontal */
+.rail{display:flex;gap:var(--grid-gap);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter) var(--sp-4);margin:0 calc(var(--gutter) * -1);scroll-padding:0 var(--gutter);-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.rail .card{flex:0 0 clamp(170px,42vw,270px);scroll-snap-align:start}
+
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden;padding:clamp(1.25rem,4vw,3.5rem) 0 clamp(2.5rem,6vw,5rem);--fs-hero:clamp(2.45rem,10.4vw,6.6rem)}
+.hero__in{position:relative;max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-6)}
+.hero__copy{position:relative;z-index:2}
+.hero .eyebrow{margin-bottom:var(--sp-4)}
+.hero h1{font-family:var(--font-display);font-weight:var(--fw-black);font-size:var(--fs-hero);line-height:var(--lh-tight);letter-spacing:var(--ls-display);text-transform:uppercase;margin-bottom:var(--sp-5)}
+.hero h1 .mark{display:inline-block;background:var(--accent);padding:0 .1em .02em;margin-left:-.02em;border-radius:.14em;transform:rotate(-1.6deg)}
+.hero__lede{max-width:34ch;font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.4;margin-bottom:var(--sp-5)}
+.hero .search{max-width:580px;padding:5px 5px 5px var(--sp-5);margin-bottom:var(--sp-4)}
+.hero .search input{height:50px;font-size:var(--fs-lg)}
+.hero .search button{flex-basis:50px;width:50px;height:50px}
+.hero__cta{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.hero__cta .btn--lg{min-height:52px;padding:0 var(--sp-6)}
+.collage{position:relative;z-index:1;aspect-ratio:1/1.02;width:100%;max-width:560px;margin:0 auto}
+.collage__shape{position:absolute;pointer-events:none}
+.collage__blob{left:-6%;top:6%;width:96%;color:var(--bg-soft)}
+.collage__dot{right:2%;top:-2%;width:17%;aspect-ratio:1;border-radius:50%;background:var(--spot)}
+.collage__half{left:2%;bottom:3%;width:24%;aspect-ratio:2/1;border-radius:999px 999px 0 0;background:var(--ink)}
+.cover{position:absolute;display:block;text-decoration:none;overflow:hidden;background:var(--bg-soft);transition:transform var(--t-base) var(--ease)}
+.cover:hover{transform:translateY(-6px) rotate(-1deg)}
+.cover img{width:100%;height:100%;object-fit:cover}
+.cover__price{position:absolute;left:8px;bottom:8px;background:var(--ink);color:var(--accent);font-weight:var(--fw-black);font-size:var(--fs-xs);padding:4px 10px;border-radius:var(--r-pill)}
+.cover--a{left:3%;top:14%;width:50%;aspect-ratio:4/5;border-radius:var(--r-arch);z-index:2}
+.cover--b{right:1%;top:2%;width:42%;aspect-ratio:4/5;border-radius:var(--r-leaf);z-index:3}
+.cover--c{right:9%;bottom:2%;width:38%;aspect-ratio:1;border-radius:50%;z-index:4}
+.cover--a .cover__price{left:50%;transform:translateX(-50%);bottom:12px}
+.cover--c .cover__price{left:50%;transform:translateX(-50%);bottom:14%}
+
+/* Faixa de categorias (pílulas) */
+.chipbar{border-block:var(--bw) solid var(--line)}
+.chips{display:flex;gap:var(--sp-2);overflow-x:auto;padding:var(--sp-3) var(--gutter);max-width:var(--wrap);margin:0 auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;min-height:38px;padding:0 var(--sp-4);border:var(--bw) solid var(--ink);border-radius:var(--r-pill);text-decoration:none;font-weight:var(--fw-medium);font-size:var(--fs-sm);white-space:nowrap;transition:background var(--t-fast)}
+.chip:hover{background:var(--accent)}
+
+/* Faixa de atalhos */
+.duo{display:grid;gap:var(--grid-gap);padding-top:clamp(2.5rem,6vw,5rem)}
+.duo a{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:var(--sp-6);min-height:clamp(200px,30vw,300px);padding:var(--sp-5);text-decoration:none;border-radius:var(--r-leaf);isolation:isolate}
+.duo strong{font-size:var(--fs-3xl);font-family:var(--font-display);font-weight:var(--fw-black);letter-spacing:var(--ls-display);line-height:var(--lh-tight);text-transform:uppercase}
+.duo span:last-child{font-weight:var(--fw-medium)}
+.duo__a{background:var(--accent);color:var(--accent-ink)}
+.duo__b{background:var(--ink);color:var(--on-ink)}
+.duo__b strong{color:var(--spot)}
+.duo a::after{content:"";position:absolute;right:-8%;top:-18%;width:46%;aspect-ratio:1;border-radius:50%;z-index:-1;transition:transform var(--t-base) var(--ease)}
+.duo__a::after{background:var(--bg)}
+.duo__b::after{background:var(--accent)}
+.duo a:hover::after{transform:scale(1.12)}
+
+/* Índice de categorias (editorial) */
+.cat-index{display:grid;column-gap:var(--sp-7)}
+.cat-row{display:grid;grid-template-columns:2.4rem 1fr auto auto;align-items:center;gap:var(--sp-3);padding:var(--sp-4) var(--sp-2);border-top:var(--bw) solid var(--line-strong);text-decoration:none;transition:background var(--t-fast),padding var(--t-base) var(--ease)}
+.cat-row:last-child{border-bottom:var(--bw) solid var(--line-strong)}
+.cat-row__n{font-size:var(--fs-xs);font-weight:var(--fw-bold);color:var(--ink-faint)}
+.cat-row__name{font-family:var(--font-display);font-weight:var(--fw-black);font-size:clamp(1.15rem,2.4vw,1.7rem);letter-spacing:-.025em;line-height:1.1}
+.cat-row__count{font-size:var(--fs-xs);font-weight:var(--fw-bold);color:var(--ink-soft)}
+.cat-row__arrow{font-size:1.4rem;transition:transform var(--t-base) var(--ease)}
+.cat-row:hover{background:var(--accent);padding-left:var(--sp-4)}
+.cat-row:hover .cat-row__arrow{transform:translateX(6px)}
+
+/* Navegação visual de categorias */
+.cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-6) var(--grid-gap)}
+.cat-card{display:block;text-decoration:none}
+.cat-card__art{position:relative;aspect-ratio:1;background:var(--bg-soft);overflow:hidden;margin-bottom:var(--sp-3);box-shadow:inset 0 0 0 1px var(--line);transition:transform var(--t-base) var(--ease)}
+.cat-card__art img{width:100%;height:100%;object-fit:cover}
+.cat-card:nth-child(4n+1) .cat-card__art{border-radius:50%}
+.cat-card:nth-child(4n+2) .cat-card__art{border-radius:var(--r-arch)}
+.cat-card:nth-child(4n+3) .cat-card__art{border-radius:var(--r-leaf)}
+.cat-card:nth-child(4n) .cat-card__art{border-radius:44px 6px 44px 6px}
+.cat-card:hover .cat-card__art{transform:translateY(-6px) rotate(-1.5deg)}
+.cat-card strong{display:block;font-weight:var(--fw-black);font-size:var(--fs-md);letter-spacing:-.02em;line-height:1.15}
+.cat-card span{font-size:var(--fs-xs);color:var(--ink-soft)}
+
+/* ===== Páginas internas ===== */
+.page-head{padding:clamp(1.5rem,4vw,3.5rem) 0 var(--sp-5)}
+.page-head h1{font-family:var(--font-display);font-weight:var(--fw-black);font-size:var(--fs-3xl);line-height:var(--lh-tight);letter-spacing:var(--ls-display);text-transform:uppercase}
+.page-head p{margin-top:var(--sp-3);color:var(--ink-soft)}
+.page-head sup{font-size:.28em;font-weight:var(--fw-bold);letter-spacing:0;color:var(--ink-soft);margin-left:.5em;vertical-align:top;position:relative;top:.5em}
+
+/* Catálogo */
+.shop{display:grid;gap:var(--sp-4);padding-bottom:var(--sp-8)}
+.shop__bar{display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center}
+.shop__bar .search{flex:1 1 100%}
+.shop__bar select{height:var(--touch);border:var(--bw) solid var(--ink);border-radius:var(--r-pill);background:var(--bg-raised);padding:0 var(--sp-4);flex:1;min-width:0;font-weight:var(--fw-medium)}
+.filters-btn{height:var(--touch)}
+.filters{display:none;padding:var(--sp-5);background:var(--bg-soft);border-radius:var(--r-md)}
+.filters.is-open{display:block}
+.filters h2{font-size:var(--fs-xs);font-weight:var(--fw-bold);text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--ink-soft);margin:var(--sp-5) 0 var(--sp-2)}
+.filters h2:first-child{margin-top:0}
+.opt{display:flex;align-items:center;gap:var(--sp-3);min-height:var(--touch);padding:0 var(--sp-3);margin:0 calc(var(--sp-3) * -1);border-radius:var(--r-pill);font-size:var(--fs-sm);cursor:pointer;transition:background var(--t-fast)}
+.opt:hover{background:var(--bg)}
+.opt input{width:18px;height:18px;accent-color:var(--ink);flex:0 0 auto}
+.opt:has(input:checked){background:var(--accent);font-weight:var(--fw-bold)}
+.range{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2)}
+.range input{height:var(--touch);border:var(--bw) solid var(--ink);border-radius:var(--r-pill);padding:0 var(--sp-4);width:100%;background:var(--bg-raised)}
+.results__meta{display:flex;justify-content:space-between;gap:var(--sp-2);align-items:center;margin-bottom:var(--sp-4);font-size:var(--fs-sm);font-weight:var(--fw-bold)}
+.empty{padding:var(--sp-8) var(--sp-5);text-align:center;background:var(--bg-soft);border-radius:var(--r-lg);display:grid;gap:var(--sp-3);justify-items:center}
+.empty h2{font-family:var(--font-display);font-weight:var(--fw-black);font-size:var(--fs-xl);text-transform:uppercase;letter-spacing:var(--ls-display)}
+
+/* Produto */
+.crumbs{font-size:var(--fs-xs);padding:var(--sp-4) 0 var(--sp-3);color:var(--ink-soft)}
+.crumbs a{font-weight:var(--fw-bold);color:var(--ink)}
+.pdp{display:grid;gap:var(--sp-6);padding-bottom:var(--sp-6)}
+.gallery{display:grid;gap:var(--sp-3);align-content:start}
+.gallery__main{border-radius:var(--r-leaf);overflow:hidden;background:var(--bg-soft)}
+.gallery__main img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.gallery__thumbs{display:flex;gap:var(--sp-2);overflow-x:auto;padding:3px}
+.thumb{flex:0 0 72px;padding:0;border:0;border-radius:var(--r-sm);overflow:hidden;background:var(--bg-soft);opacity:.55;transition:opacity var(--t-fast)}
+.thumb:hover{opacity:1}
+.thumb img{aspect-ratio:4/5;width:100%;object-fit:cover}
+.thumb[aria-current="true"]{opacity:1;outline:2px solid var(--ink);outline-offset:2px}
+.pdp__tags{display:flex;gap:var(--sp-1);flex-wrap:wrap}
+.pdp__info h1{font-family:var(--font-display);font-weight:var(--fw-black);font-size:var(--fs-3xl);line-height:var(--lh-tight);letter-spacing:var(--ls-display);text-transform:uppercase;margin:var(--sp-3) 0}
+.pdp__meta{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center;margin-bottom:var(--sp-5)}
+.pdp__meta a{font-weight:var(--fw-bold)}
+.buy{display:grid;gap:var(--sp-3);margin:0 0 var(--sp-6);padding:var(--sp-5);background:var(--bg-soft);border-radius:var(--r-md)}
+.buy__btns{display:grid;gap:var(--sp-2)}
+.buy .btn{min-height:52px}
+.buy__note{font-size:var(--fs-xs);color:var(--ink-soft)}
+.spec{display:grid;gap:var(--sp-2);border-top:var(--bw) solid var(--line-strong);padding:var(--sp-4) 0}
+.spec h2{font-size:var(--fs-xs);font-weight:var(--fw-bold);text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--ink-soft)}
+.spec p{max-width:60ch}
+.spec ul{margin:0;padding:0;list-style:none;display:grid;gap:var(--sp-2)}
+.spec li{display:flex;gap:var(--sp-3);align-items:baseline}
+.spec li::before{content:"";flex:0 0 .6em;height:.6em;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1.5px var(--ink) inset}
+.pills{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+
+/* ===== Sacola (gaveta) ===== */
+.overlay{position:fixed;inset:0;background:rgba(9,9,9,.5);z-index:90}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--bg);z-index:100;display:flex;flex-direction:column;transform:translateX(105%);transition:transform var(--t-base) var(--ease);visibility:hidden;border-radius:var(--r-lg) 0 0 var(--r-lg);box-shadow:var(--shadow-pop);outline:none}
+.drawer.is-open{transform:none;visibility:visible}
+.drawer__head{display:flex;justify-content:space-between;align-items:center;padding:var(--sp-4) var(--sp-5)}
+.drawer__head h2{font-family:var(--font-display);font-weight:var(--fw-black);font-size:var(--fs-xl);text-transform:uppercase;letter-spacing:var(--ls-display)}
+.drawer__list{flex:1;overflow:auto;padding:0 var(--sp-5);display:grid;gap:var(--sp-3);align-content:start}
+.drawer__foot{padding:var(--sp-4) var(--sp-5) var(--sp-5);display:grid;gap:var(--sp-2);background:var(--bg-soft)}
+.line{display:grid;grid-template-columns:68px 1fr auto;gap:var(--sp-3);align-items:start;padding:var(--sp-3) 0;border-top:var(--bw) solid var(--line)}
+.line img{width:68px;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-sm)}
+.line h3{font-size:var(--fs-sm);line-height:var(--lh-snug);font-weight:var(--fw-bold)}
+.line p{font-size:var(--fs-xs);color:var(--ink-soft);margin:2px 0}
+.line .price__now{font-size:var(--fs-md)}
+.rm{width:var(--touch);height:var(--touch);border:var(--bw) solid var(--ink);border-radius:50%;background:transparent;font-weight:var(--fw-bold)}
+.rm:hover{background:var(--spot)}
+.sum{display:flex;justify-content:space-between;font-weight:var(--fw-medium);font-size:var(--fs-sm)}
+.sum--total{font-weight:var(--fw-black);font-size:var(--fs-xl);letter-spacing:-.02em;padding-top:var(--sp-2);border-top:var(--bw) solid var(--line-strong)}
+
+/* ===== Checkout ===== */
+.checkout{display:grid;gap:var(--sp-6);padding-bottom:var(--sp-8)}
+.box{padding:var(--sp-5);background:var(--bg-soft);border-radius:var(--r-md)}
+.box h2{font-size:var(--fs-xs);font-weight:var(--fw-bold);text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--ink-soft);margin-bottom:var(--sp-4)}
+.field{display:grid;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+.field label{font-weight:var(--fw-bold);font-size:var(--fs-sm)}
+.field input{height:var(--touch);border:var(--bw) solid var(--ink);border-radius:var(--r-pill);padding:0 var(--sp-4);background:var(--bg-raised)}
+.alert{padding:var(--sp-3) var(--sp-4);font-size:var(--fs-sm);margin:var(--sp-4) 0;background:var(--accent);color:var(--accent-ink);border-radius:var(--r-md)}
+.alert--err{background:var(--spot)}
+.box .drawer__list{padding:0}
+
+/* ===== Aviso rápido ===== */
+.toast{opacity:0;pointer-events:none;position:fixed;left:50%;bottom:var(--sp-5);transform:translate(-50%,140px);background:var(--ink);color:var(--on-ink);padding:var(--sp-3) var(--sp-5);font-weight:var(--fw-bold);font-size:var(--fs-sm);z-index:300;transition:transform var(--t-base) var(--ease);max-width:92vw;text-align:center;border-radius:var(--r-pill)}
+.toast::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--accent);margin-right:.6em}
+.toast.is-show{transform:translate(-50%,0);opacity:1}
+
+/* ===== Rodapé ===== */
+.footer{margin-top:clamp(3rem,8vw,6rem);background:var(--ink);color:var(--on-ink)}
+.footer__top{max-width:var(--wrap);margin:0 auto;padding:clamp(2.5rem,6vw,4.5rem) var(--gutter);display:grid;gap:var(--sp-6)}
+.footer__logo{display:inline-block;color:var(--accent);margin-bottom:var(--sp-4)}
+.footer__logo .brand{height:clamp(64px,10vw,104px)}
+.footer h2{font-size:var(--fs-xs);font-weight:var(--fw-bold);text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--accent);margin-bottom:var(--sp-3)}
+.footer a{display:block;text-decoration:none;padding:var(--sp-1) 0;font-size:var(--fs-sm)}
+.footer a:hover{color:var(--accent)}
+.footer p{font-size:var(--fs-sm);opacity:.8;max-width:32ch}
+.footer .muted{display:block;font-size:var(--fs-sm);color:var(--on-ink);opacity:.5;padding:var(--sp-1) 0}
+.footer__bottom{border-top:1px solid rgba(244,240,230,.18);max-width:var(--wrap);margin:0 auto;padding:var(--sp-4) var(--gutter);display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--sp-2);font-size:var(--fs-xs)}
+.footer__bottom a{display:inline;opacity:.55}
+
+/* ===== Tablet ===== */
+@media (min-width:640px){
+  .logo__full{display:block}
+  .logo__type{display:none}
+  .logo .brand{height:42px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .duo{grid-template-columns:1fr 1fr}
+  .buy__btns{grid-template-columns:1fr 1fr}
+  .shop__bar .search{flex:1 1 280px}
+  .shop__bar select{flex:0 0 220px}
+  .footer__top{grid-template-columns:1.4fr 1fr 1fr 1.2fr}
+  .cat-index{grid-template-columns:1fr 1fr}
+  .cat-index .cat-row:nth-last-child(2){border-bottom:var(--bw) solid var(--line-strong)}
+  .hero__in{gap:var(--sp-7)}
+  .collage{max-width:520px;margin:0}
+}
+/* ===== Notebook ===== */
+@media (min-width:1024px){
+  .menu-btn{display:none}
+  .nav{display:flex;gap:2px}
+  .search--header{display:flex}
+  .search--mobile{display:none}
+  .fav-link{display:inline-grid}
+  .cart-btn{margin-left:0}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .hero{--fs-hero:clamp(4.2rem,7.3vw,8.6rem)}
+  .hero__in{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}
+  .collage{max-width:none;margin-right:-2%}
+  .grid--feature{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid--feature .card:first-child{grid-column:span 2;grid-row:span 2}
+  .grid--feature .card:first-child .card__media{flex:1}
+  .grid--feature .card:first-child .card__body{flex:0 0 auto}
+  .grid--feature .card:first-child .card__media img{height:100%;aspect-ratio:auto}
+  .grid--feature .card:first-child .card__title{font-size:var(--fs-xl);letter-spacing:-.02em}
+  .grid--feature .card:first-child .price__now{font-size:var(--fs-xl)}
+  .cat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .shop{grid-template-columns:260px minmax(0,1fr);align-items:start;column-gap:var(--sp-6)}
+  .filters{display:block;position:sticky;top:96px;grid-row:1/3}
+  .filters-btn{display:none}
+  .shop__bar{grid-column:2}
+  .results{grid-column:2}
+  .pdp{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--sp-8);align-items:start}
+  .gallery{grid-template-columns:76px minmax(0,1fr);position:sticky;top:96px}
+  .gallery__main{grid-column:2;grid-row:1}
+  .gallery__thumbs{grid-column:1;grid-row:1;flex-direction:column;overflow:visible}
+  .thumb{flex-basis:auto}
+  .spec{grid-template-columns:170px 1fr;gap:var(--sp-5)}
+  .checkout{grid-template-columns:1.3fr 1fr;align-items:start}
+}
+@media (min-width:1360px){
+  .rail .card{flex-basis:290px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
+
+/* ===== Etapa 2: categorias, coleções e serviços ===== */
+.block{padding-bottom:var(--sp-6)}
+.block + .block{padding-top:var(--sp-4)}
+.lead{font-size:var(--fs-md);color:var(--ink-soft);max-width:62ch;margin-top:var(--sp-3)}
+.note{font-size:var(--fs-xs);color:var(--ink-soft);margin-top:var(--sp-3)}
+.sec-head h2 a{text-decoration:none}
+.chip--svc{background:var(--accent);border-color:var(--ink)}
+.pill--col{background:var(--spot);color:var(--c-black);text-decoration:none}
+a.pill{text-decoration:none}
+a.pill:hover{background:var(--accent)}
+.price__note{font-size:var(--fs-xs);font-weight:var(--fw-medium);color:var(--ink-soft);margin-right:.4em}
+.price__now--soft{font-size:var(--fs-md)}
+.field select,.field textarea{border:var(--bw) solid var(--ink);background:var(--bg-raised);padding:0 var(--sp-4);font:inherit;color:inherit}
+.field select{height:var(--touch);border-radius:var(--r-pill)}
+.field textarea{border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4);resize:vertical;min-height:120px}
+.btn--ghost-dark{background:transparent;color:var(--on-ink);border-color:var(--on-ink)}
+.btn--ghost-dark:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* Painéis de categoria (home) */
+.catpanels{display:grid;gap:var(--grid-gap)}
+.catpanel{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:var(--sp-4);align-items:stretch;padding:var(--sp-4);border:var(--bw) solid var(--ink);border-radius:var(--r-md);background:var(--bg-raised)}
+.catpanel:nth-child(4n+1){background:var(--accent);color:var(--accent-ink)}
+.catpanel:nth-child(4n+2){background:var(--spot);color:var(--c-black)}
+.catpanel__art{display:block;aspect-ratio:4/5;overflow:hidden;border-radius:var(--r-arch);background:var(--bg-soft)}
+.catpanel:nth-child(even) .catpanel__art{border-radius:var(--r-leaf)}
+.catpanel__art img{width:100%;height:100%;object-fit:cover}
+.catpanel__body{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.catpanel__n{font-size:var(--fs-xs);font-weight:var(--fw-bold);opacity:.6}
+.catpanel h3{overflow-wrap:anywhere;hyphens:auto;font-family:var(--font-display);font-weight:var(--fw-black);font-size:clamp(1.1rem,2vw,1.5rem);line-height:1.02;letter-spacing:var(--ls-display);text-transform:uppercase}
+.catpanel h3 a{text-decoration:none}
+.catpanel p{font-size:var(--fs-sm);opacity:.85}
+.catpanel__cols{list-style:none;display:flex;flex-wrap:wrap;gap:var(--sp-1)}
+.catpanel__cols a{display:inline-flex;font-size:var(--fs-xs);font-weight:var(--fw-bold);padding:2px var(--sp-3);border:var(--bw) solid currentColor;border-radius:var(--r-pill);text-decoration:none}
+.catpanel__cols a:hover{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.catpanel .link-more{margin-top:auto}
+.rail > .cat-card{flex:0 0 clamp(150px,42vw,220px);scroll-snap-align:start}
+.page-head--split{display:grid;gap:var(--sp-5);align-items:center}
+.page-head__art{max-width:240px;aspect-ratio:4/5;overflow:hidden;border-radius:var(--r-arch);background:var(--bg-soft)}
+.page-head__art img{width:100%;height:100%;object-fit:cover}
+
+/* Serviços */
+.svc-band{background:var(--ink);color:var(--on-ink);padding:clamp(2.5rem,6vw,4.5rem) 0}
+.svc-band__in{display:grid;gap:var(--sp-6);align-items:center}
+.svc-band h2{font-family:var(--font-display);font-weight:var(--fw-black);font-size:var(--fs-2xl);line-height:var(--lh-tight);letter-spacing:var(--ls-display);text-transform:uppercase;margin:var(--sp-3) 0}
+.svc-band p{max-width:52ch;opacity:.85}
+.svc-band .hero__cta{margin-top:var(--sp-5)}
+.svc-types{list-style:none;display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.svc-types a,.svc-types li{display:inline-flex;padding:var(--sp-2) var(--sp-4);border:var(--bw) solid currentColor;border-radius:var(--r-pill);font-weight:var(--fw-medium);font-size:var(--fs-sm);text-decoration:none}
+.svc-types a:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.svc-types--light{margin-top:var(--sp-4)}
+.grid--svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card--svc .card__media{background:var(--bg-soft)}
+.card__by{font-size:var(--fs-xs);color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.quote{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-5);padding:var(--sp-5);background:var(--accent);color:var(--accent-ink);border-radius:var(--r-md);margin-bottom:var(--sp-6)}
+.quote h2{font-family:var(--font-display);font-weight:var(--fw-black);font-size:var(--fs-xl);line-height:1.05;letter-spacing:var(--ls-display);text-transform:uppercase;margin-bottom:var(--sp-3)}
+.quote .box{background:var(--bg-raised);color:var(--ink)}
+@media (min-width:640px){
+  .catpanels{grid-template-columns:1fr 1fr}
+  .grid--svc{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .page-head--split{grid-template-columns:1fr 240px}
+  .quote{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:var(--sp-6)}
+  .svc-band__in{grid-template-columns:1.2fr 1fr}
+}
+@media (max-width:420px){
+  .catpanel{grid-template-columns:1fr}
+  .catpanel__art{aspect-ratio:16/10;border-radius:var(--r-md)!important}
+}
+.field{grid-template-columns:minmax(0,1fr)}
+.field input,.field select,.field textarea{width:100%;min-width:0;max-width:100%}
+.catpanel__art{align-self:start;width:100%;min-width:0}
+.catpanel__art img{height:100%!important}
+.catpanel__cols{padding:0;margin:0}
+.svc-types{padding:0;margin:0}
+
+/* ======================================================================
+   IDENTIDADE DO ESTÚDIO (alinhada ao index/sobre do Feito da Marca)
+   cantos retos · bordas de 2–3px pretas · botões em caixa alta · hover rosa
+   sombra rosa "dura" só em elementos flutuantes · topbar e marquee lime
+   ====================================================================== */
+.site-topbar{position:relative;z-index:60;height:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 18px;background:var(--c-lime);color:var(--c-black);font-size:11px;font-weight:800;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.site-topbar a{text-decoration:none;border-bottom:2px solid var(--c-black)}
+.site-topbar a:hover{background:var(--c-pink)}
+@media (max-width:560px){.site-topbar__r{display:none}.site-topbar{justify-content:space-between}}
+
+.marquee{background:var(--c-lime);overflow:hidden;border-block:3px solid var(--c-black);position:relative}
+.marquee-track{display:flex;width:max-content;animation:fdmMarquee 24s linear infinite}
+.marquee span{flex:0 0 auto;font-family:var(--font-display);font-weight:700;font-size:clamp(22px,3.2vw,44px);letter-spacing:-.008em;padding:6px 18px;white-space:nowrap}
+@keyframes fdmMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+/* Cabeçalho */
+.header{border-bottom:3px solid var(--c-black)}
+.nav a{border-radius:0;font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:-.005em;font-size:var(--fs-xs);border:2px solid transparent}
+.nav a:hover{background:var(--c-pink);border-color:var(--c-black)}
+.nav a.is-active{background:var(--c-lime);border-color:var(--c-black)}
+.nav__out{background:var(--c-black)!important;color:var(--c-paper)!important}
+.nav__out:hover{background:var(--c-pink)!important;color:var(--c-black)!important}
+.icon-btn,.rm,.fav,.count,.search button{border-radius:0}
+.icon-btn{border-width:2px}
+.icon-btn:hover{background:var(--c-pink)}
+.count{background:var(--c-black);color:var(--c-lime)}
+.count--cart{background:var(--c-pink);color:var(--c-black)}
+@media (max-width:1023px){
+  .nav.is-open{border:2px solid var(--c-black);box-shadow:8px 8px 0 var(--c-pink);background:var(--c-paper)}
+  .nav.is-open a{border:0;border-bottom:2px solid var(--c-black)}
+  .nav.is-open a:last-child{border-bottom:0}
+}
+
+/* Botões — mesmo desenho do estúdio: borda 3px, caixa alta, hover rosa */
+.btn{border:3px solid var(--c-black);border-radius:0;font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:-.008em;font-size:var(--fs-sm);background:var(--c-black);color:var(--c-paper)}
+.btn:hover,.btn--lime:hover,.btn--ghost:hover{background:var(--c-pink);color:var(--c-black);border-color:var(--c-black)}
+.btn:active{transform:translate(2px,2px)}
+.btn--lime{background:var(--c-lime);color:var(--c-black)}
+.btn--ghost{background:var(--c-paper);color:var(--c-black)}
+.btn--sm{border-width:2px;min-height:36px;padding:0 var(--sp-3)}
+.btn--ghost-dark{background:transparent;color:var(--c-paper);border-color:var(--c-paper)}
+.btn--ghost-dark:hover{background:var(--c-pink);color:var(--c-black);border-color:var(--c-pink)}
+.link-more{border-bottom-width:3px}
+.link-more:hover{background:var(--c-pink)}
+
+/* Campos */
+.search{border:3px solid var(--c-black);border-radius:0;background:transparent;padding:0 0 0 var(--sp-4)}
+.search input{height:44px;font-weight:700}
+.search button{flex:0 0 44px;width:44px;height:44px;background:var(--c-lime);color:var(--c-black);border-left:3px solid var(--c-black)}
+.search button:hover{background:var(--c-pink)}
+.field input,.field select,.field textarea,.shop__bar select{border:3px solid var(--c-black);border-radius:0;background:transparent;font-weight:700}
+.field label{font-size:11px;text-transform:uppercase;letter-spacing:.02em}
+.opt{border-radius:0}
+.opt:has(input:checked){background:var(--c-lime)}
+.opt input{border-radius:0}
+
+/* Chips, etiquetas e pílulas */
+.chip,.pill,.tag,.svc-types a,.svc-types li,.catpanel__cols a{border-radius:0}
+.chip{border:2px solid var(--c-black);font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:-.005em;background:transparent}
+.chip:hover,.chip--svc:hover{background:var(--c-pink)}
+.chip--svc{background:var(--c-lime)}
+.pill{border-width:2px;text-transform:uppercase;font-size:11px;letter-spacing:.02em}
+a.pill:hover{background:var(--c-pink)}
+.tag{font-family:var(--font-display);text-transform:uppercase;letter-spacing:-.005em;padding:4px 9px}
+.tag--sale{background:var(--c-pink);transform:rotate(-3deg)}
+.eyebrow::before{border-radius:0}
+
+/* Cartões e imagens: retos */
+.card__media,.gallery__main,.thumb,.cat-card__art,.page-head__art,.catpanel__art,.cover,.collage__dot,.collage__half,.cover--a,.cover--b,.cover--c,
+.cat-card:nth-child(n) .cat-card__art,.catpanel:nth-child(n) .catpanel__art{border-radius:0}
+.card__media{border:3px solid var(--c-black)}
+.card:hover .card__media{box-shadow:6px 6px 0 var(--c-pink);transform:translate(-3px,-3px)}
+.gallery__main{border:3px solid var(--c-black)}
+.thumb{border:2px solid var(--c-black);opacity:.7}
+.thumb[aria-current="true"]{outline:0;box-shadow:4px 4px 0 var(--c-pink);opacity:1}
+.cat-card__art{border:3px solid var(--c-black);aspect-ratio:4/5}
+.cat-card:hover .cat-card__art{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--c-pink)}
+.grid--rank .card__media::after{border-radius:0}
+.spec li::before,.toast::before{border-radius:0}
+
+/* Hero: colagem reta */
+.hero h1 .mark{border-radius:0;transform:rotate(-2deg)}
+.collage__blob{display:none}
+.collage__dot{background:var(--c-pink);border:3px solid var(--c-black);transform:rotate(12deg)}
+.collage__half{border:3px solid var(--c-black);aspect-ratio:2/1}
+.cover{border:3px solid var(--c-black);box-shadow:8px 8px 0 var(--c-black)}
+.cover--a{box-shadow:8px 8px 0 var(--c-pink)}
+.cover--c{aspect-ratio:4/5;width:32%}
+.cover__price{border-radius:0}
+
+/* Faixas e painéis */
+.duo a,.catpanel,.quote,.box,.filters,.page-head__art{border-radius:0}
+.duo a{border:3px solid var(--c-black)}
+.duo a::after{border-radius:0;transform:rotate(14deg)}
+.duo a:hover::after{transform:rotate(14deg) scale(1.12)}
+.catpanel{border:3px solid var(--c-black)}
+.catpanel__art{border:3px solid var(--c-black)}
+.catpanel__cols a{border-width:2px}
+.quote{border:3px solid var(--c-black)}
+.quote .box{border:3px solid var(--c-black)}
+.box{border:3px solid var(--c-black);background:var(--c-paper)}
+.filters{border:3px solid var(--c-black)}
+.svc-band{border-block:3px solid var(--c-black)}
+.svc-types a,.svc-types li{border-width:2px;font-family:var(--font-display);text-transform:uppercase;font-size:12px}
+
+/* Elementos flutuantes: borda + sombra rosa dura (como o menu do estúdio) */
+.drawer{border-left:3px solid var(--c-black);box-shadow:-8px 0 0 var(--c-pink)}
+.toast{border:2px solid var(--c-black);box-shadow:5px 5px 0 var(--c-pink);border-radius:0}
+.alert{border:2px solid var(--c-black);border-radius:0}
+
+/* Bloco "Sobre mim" na home */
+.about-teaser__in{display:grid;gap:var(--sp-5);padding:var(--sp-6) var(--sp-5);background:var(--c-black);color:var(--c-paper);border:3px solid var(--c-black);box-shadow:10px 10px 0 var(--c-pink)}
+.about-teaser h2{font-family:var(--font-display);font-weight:var(--fw-black);font-size:clamp(1.8rem,5vw,3.6rem);line-height:.95;text-transform:uppercase;letter-spacing:-.008em;margin:var(--sp-3) 0}
+.about-teaser .eyebrow{color:var(--c-lime)}
+.about-teaser__vals{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);font-size:var(--fs-xs);font-weight:800;text-transform:uppercase;color:var(--c-lime)}
+.about-teaser__vals span:not(:last-child)::after{content:"/";margin-left:var(--sp-5);opacity:.5}
+.about-teaser p+p{margin-top:var(--sp-4)}
+.about-teaser .btn--ghost{background:transparent;color:var(--c-paper);border-color:var(--c-paper)}
+.about-teaser .btn--ghost:hover{background:var(--c-pink);color:var(--c-black);border-color:var(--c-pink)}
+@media (min-width:860px){.about-teaser__in{grid-template-columns:1.2fr 1fr;align-items:center;padding:var(--sp-7)}}
+
+/* Rodapé com a coluna "Estúdio" */
+@media (min-width:640px){.footer__top{grid-template-columns:1.3fr 1fr 1fr 1fr 1.1fr}}
+@media (min-width:640px) and (max-width:1023px){.footer__top{grid-template-columns:1fr 1fr 1fr}.footer__brand{grid-column:1/-1}}
+.footer a:hover{background:var(--c-pink);color:var(--c-black)}
+
+/* Botão indisponível ("Em breve") e nota de compra */
+.btn.is-disabled{opacity:.55;pointer-events:none;background:var(--c-paper);color:var(--c-black)}
+.buy__note a{font-weight:700}
+
+.nav a,.nav__out{white-space:nowrap}
+
+</style>
+</head>
+<body>
+<div id="shop">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<div class="site-topbar">
+  <span>FEITO DA.MARCA / LOJA</span>
+  <a href="sobre.html">Sobre mim ↗</a>
+  <span class="site-topbar__r">IDEIA → MATERIAL → RUA</span>
+</div>
+
+<header class="header" id="header">
+  <div class="header__row">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+    <a href="#/" class="logo" aria-label="FEITO DA MARCA — página inicial">
+      <span class="logo__full" data-logo="full"></span>
+      <span class="logo__type" data-logo="type"></span>
+    </a>
+
+    <form class="search search--header" id="headerSearch" role="search" autocomplete="off">
+      <label class="sr" for="hq">Buscar produtos</label>
+      <input id="hq" name="q" type="search" placeholder="Buscar matrizes, vetores, estampas…" enterkeyhint="search">
+      <button type="submit" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    </form>
+
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#/loja" data-nav="loja">Loja</a>
+      <a href="#/categorias" data-nav="categorias">Categorias</a>
+      <a href="#/servicos" data-nav="servicos">Serviços</a>
+      <a href="#/novidades" data-nav="novidades">Novidades</a>
+      <a href="#/favoritos" data-nav="favoritos">Favoritos <b class="count" id="favCount" hidden>0</b></a>
+      <a href="sobre.html" class="nav__out" data-studio="about">Sobre mim</a>
+    </nav>
+
+    <a href="#/favoritos" class="icon-btn fav-link" aria-label="Favoritos">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20.5s-8-4.9-8-11A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5c0 6.1-8 11-8 11z"/></svg>
+    </a>
+  </div>
+  <form class="search search--mobile" id="mobileSearch" role="search" autocomplete="off">
+    <label class="sr" for="mq">Buscar produtos</label>
+    <input id="mq" name="q" type="search" placeholder="Buscar produtos…" enterkeyhint="search">
+    <button type="submit" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  </form>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="footer on-dark">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <a href="#/" class="footer__logo" aria-label="FEITO DA MARCA — página inicial"><span data-logo="full"></span></a>
+      <p>Matrizes de bordado, arquivos vetoriais, estampas e serviços de diagramação e design.</p>
+    </div>
+    <div>
+      <h2>Loja</h2>
+      <a href="#/loja">Todos os produtos</a>
+      <a href="#/categorias">Categorias</a>
+      <a href="#/novidades">Novidades</a>
+      <a href="#/loja?free=1">Gratuitos</a>
+    </div>
+    <div>
+      <h2>Serviços</h2>
+      <a href="#/servicos">Serviços de design</a>
+      <a href="#/servicos">Pedir orçamento</a>
+      <a href="#/favoritos">Favoritos</a>
+    </div>
+    <div>
+      <h2>Estúdio</h2>
+      <a href="sobre.html" data-studio="about">Sobre mim</a>
+      <a href="index.html" data-studio="home">Início do estúdio</a>
+      <a href="https://wa.me/5541991460560" rel="noopener" target="_blank">WhatsApp ↗</a>
+      <a href="mailto:contato@feitodamarca.com">contato@feitodamarca.com</a>
+    </div>
+    <div>
+      <h2>Licenças</h2>
+      <p>Cada produto informa sua licença de uso na página de detalhes. Confira antes de baixar ou comprar. O pagamento dos arquivos pagos é feito na Kiwify.</p>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© FEITO DA MARCA · Paraná / Brasil</span>
+  </div>
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* Configuração PÚBLICA do site.
+ * ATENÇÃO: este arquivo vai para o navegador. Nunca coloque aqui chaves secretas,
+ * senhas, a "service_role" do Supabase ou credenciais administrativas.
+ * Na integração futura, só a chave pública "anon" do Supabase pode aparecer (e protegida por RLS).
+ */
+(function () {
+  const F = (window.FDM = window.FDM || {});
+  F.config = {
+    siteName: 'FEITO DA MARCA',
+    // PLACEHOLDER: troque pelo domínio real. Usado em canonical, sitemap.xml e dados estruturados.
+    siteUrl: 'https://www.feitodamarca.example',
+    // Número do estúdio (formato internacional, só dígitos). Também editável no painel > Serviços.
+    whatsapp: '5541991460560',
+    email: 'contato@feitodamarca.com',
+    // Pasta onde a loja fica publicada dentro do site do estúdio (index.html e sobre.html ficam na raiz).
+    // Use '' se a loja ficar sozinha em um domínio/subdomínio.
+    base: '',
+    currency: 'BRL',
+    locale: 'pt-BR',
+    // Planilha do Google Sheets (cada aba publicada como CSV: Arquivo > Compartilhar > Publicar na Web).
+    // Cole aqui o link de cada aba. Deixe '' para a aba que ainda não existe. Sem 'produtos', a loja usa os dados de demonstração.
+    // O CSV publicado é PÚBLICO: nunca coloque na planilha links de arquivos pagos nem dados de clientes.
+    sheet: { produtos: '', colecoes: '', servicos: '', config: '' }
+  };
+})();
+
+</script>
+<script>
+/* FEITO DA MARCA — DADOS DE DEMONSTRAÇÃO (etapa 2)
+ * Tudo abaixo é FICTÍCIO. Em produção, estes dados vêm do banco (Supabase) — ver docs/ARQUITETURA.md.
+ * Modelo: 4 categorias fixas · coleções (subcategorias) · produtos · serviços.
+ */
+(function () {
+  const F = (window.FDM = window.FDM || {});
+  const cfg = F.config || {};
+
+  /* ---------- Categorias (somente 4) ---------- */
+  const categories = [
+    { id: 'matrizes-de-bordado', slug: 'matrizes-de-bordado', name: 'Matrizes de bordado', shortName: 'Matriz de bordado',
+      description: 'Matrizes de bordado programadas para máquinas domésticas e industriais, com versões para vários tamanhos de bastidor e mapa de cores de linha.',
+      seoTitle: 'Matrizes de bordado prontas para baixar', seoDescription: 'Compre matrizes de bordado programadas para máquinas domésticas e industriais, em DST, PES, JEF e EXP. Download digital imediato.',
+      image: '', order: 1, art: { palette: 0, pattern: 1 } },
+    { id: 'arquivos-vetoriais', slug: 'arquivos-vetoriais', name: 'Arquivos vetoriais', shortName: 'Arquivo vetorial',
+      description: 'Símbolos, ícones, ilustrações e ornamentos em vetor, com camadas organizadas e cores editáveis.',
+      seoTitle: 'Arquivos vetoriais editáveis (AI, EPS, SVG)', seoDescription: 'Arquivos vetoriais prontos para editar: símbolos, ícones, ilustrações e ornamentos em AI, EPS, SVG e PDF, com licença de uso comercial.',
+      image: '', order: 2, art: { palette: 2, pattern: 2 } },
+    { id: 'estampas', slug: 'estampas', name: 'Estampas', shortName: 'Estampa digital',
+      description: 'Estampas contínuas e padrões para tecidos, papelaria, embalagens e produtos sublimados.',
+      seoTitle: 'Estampas contínuas para tecidos e sublimação', seoDescription: 'Estampas e padrões contínuos em alta resolução e vetor, prontos para tecidos, papelaria, embalagens e sublimação.',
+      image: '', order: 3, art: { palette: 3, pattern: 0 } },
+    { id: 'diagramacao-e-layout', slug: 'diagramacao-e-layout', name: 'Diagramação e layout de projetos gráficos', shortName: 'Template de diagramação',
+      description: 'Templates diagramados de catálogos, papelaria, cardápios e portfólios, prontos para editar e imprimir.',
+      seoTitle: 'Diagramação e layout: templates editáveis', seoDescription: 'Templates de diagramação e layout para catálogos, papelaria, cardápios e portfólios em InDesign e PDF, prontos para personalizar e imprimir.',
+      image: '', order: 4, art: { palette: 5, pattern: 3 } }
+  ];
+
+  /* ---------- Coleções (subcategorias) ---------- */
+  const col = (id, name, categoryId, description, order, published, art) => ({
+    id, slug: id, name, categoryId, description,
+    seoTitle: name + ' — ' + (categories.find(c => c.id === categoryId) || {}).shortName,
+    seoDescription: description, image: '', published, order, art: art || { palette: order % 8, pattern: order % 6 }
+  });
+  const collections = [
+    col('bordados-florais', 'Bordados florais', 'matrizes-de-bordado', 'Flores, folhas e ramos programados para bordar em toalhas, uniformes e peças personalizadas.', 1, true, { palette: 0, pattern: 1 }),
+    col('monogramas-e-alfabetos', 'Monogramas e alfabetos', 'matrizes-de-bordado', 'Alfabetos e monogramas para bordar nomes e iniciais em enxovais, roupões e camisas.', 2, true, { palette: 5, pattern: 2 }),
+    col('bordados-infantis', 'Bordados infantis', 'matrizes-de-bordado', 'Animais e personagens delicados para roupas de bebê e acessórios infantis. (Coleção NÃO publicada, exemplo do status)', 3, false, { palette: 3, pattern: 3 }),
+    col('simbolos-e-icones', 'Símbolos e ícones', 'arquivos-vetoriais', 'Símbolos de marca e ícones em vetor, prontos para personalizar.', 1, true, { palette: 2, pattern: 0 }),
+    col('ilustracoes-vetoriais', 'Ilustrações vetoriais', 'arquivos-vetoriais', 'Ilustrações em vetor com formas editáveis para estampar, imprimir ou aplicar em identidades.', 2, true, { palette: 6, pattern: 1 }),
+    col('estampas-tropicais', 'Estampas tropicais', 'estampas', 'Folhagens e flores tropicais em repetição perfeita.', 1, true, { palette: 1, pattern: 0 }),
+    col('estampas-geometricas', 'Geométricas e abstratas', 'estampas', 'Padrões geométricos e abstratos com paletas de alto contraste.', 2, true, { palette: 4, pattern: 1 }),
+    col('catalogos-e-portfolios', 'Catálogos e portfólios', 'diagramacao-e-layout', 'Templates de catálogo, lookbook e portfólio diagramados para editar com rapidez.', 1, true, { palette: 5, pattern: 0 }),
+    col('papelaria-e-impressos', 'Papelaria e impressos', 'diagramacao-e-layout', 'Papelaria, cardápios e impressos prontos para a gráfica.', 2, true, { palette: 0, pattern: 4 })
+  ];
+
+  /* ---------- Padrões por categoria ---------- */
+  const D = {
+    'matrizes-de-bordado': { formats: ['DST', 'PES', 'JEF', 'EXP', 'PDF'], software: ['Wilcom', 'Embird', 'Hatch', 'Ink/Stitch'], includes: ['Matrizes prontas nos formatos listados', 'Versões para vários tamanhos de bastidor', 'Mapa de cores de linha em PDF'], kind: 'stitch' },
+    'arquivos-vetoriais': { formats: ['AI', 'EPS', 'SVG', 'PDF'], software: ['Illustrator', 'CorelDRAW', 'Inkscape', 'Figma'], includes: ['Arquivos vetoriais editáveis', 'Cores organizadas em amostras', 'Arquivo de instruções de uso'], kind: 'marks' },
+    'estampas': { formats: ['AI', 'PNG', 'JPG'], software: ['Illustrator', 'Photoshop', 'CorelDRAW'], includes: ['Estampas com repetição perfeita', 'Versão em vetor com cores editáveis', 'Prévias em alta resolução'], kind: 'pattern' },
+    'diagramacao-e-layout': { formats: ['INDD', 'IDML', 'PDF'], software: ['InDesign', 'Affinity Publisher', 'CorelDRAW'], includes: ['Arquivos diagramados e editáveis', 'Estilos de parágrafo e caracteres', 'PDF de prévia e guia de fontes'], kind: 'catalog' }
+  };
+  const LIC = 'Licença padrão: uso pessoal e comercial em produtos e projetos próprios ou de clientes. Proibido revender, redistribuir ou compartilhar os arquivos originais.';
+  const LIC_FREE = 'Licença gratuita: uso pessoal e comercial permitido. Proibido revender ou redistribuir os arquivos originais.';
+
+  const trunc = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…');
+
+  // [id, nome, categoria, coleção, preço, promo, descrição, palavras-chave, opções]
+  const raw = [
+    ['flora-geometrica', 'Bordados Flora Geométrica', 'matrizes-de-bordado', 'bordados-florais', 49, 39,
+      'Coleção com 12 matrizes de bordado de flores geométricas, programadas para máquinas domésticas e industriais. Cada desenho acompanha versões em vários tamanhos de bastidor, mapa de cores de linha e testes de densidade para um acabamento limpo em tecidos planos e malhas. Ideal para toalhas, uniformes, bolsas e peças personalizadas.',
+      ['matriz de bordado floral', 'bordado flores geométricas', 'matrizes DST PES', 'bordado para máquina'], { f: 1, n: 1, s: 52, pop: 91, d: '2026-11-05', pal: 0, pat: 1 }],
+    ['monograma-classico', 'Alfabeto Monograma Clássico', 'matrizes-de-bordado', 'monogramas-e-alfabetos', 59, 0,
+      'Alfabeto completo de A a Z com três estilos de monograma, pronto para bordar nomes e iniciais em enxovais, roupões e camisas. As matrizes vêm em três alturas (25, 35 e 50 mm), com cobertura firme e pontos de travamento calibrados para evitar falhas.',
+      ['alfabeto bordado', 'monograma para bordar', 'matriz de bordado letras', 'bordado de nomes'], { s: 130, pop: 84, d: '2026-09-22', pal: 5, pat: 2 }],
+    ['bichinhos-fofos', 'Bordados Bichinhos Fofos', 'matrizes-de-bordado', 'bordados-infantis', 45, 0,
+      'Dez matrizes de animais delicados para roupas de bebê, mantas e acessórios infantis. A densidade leve é ideal para tecidos macios, com versões em dois tamanhos de bastidor. (Esta coleção está não publicada na demonstração: o produto continua à venda, sem página de coleção.)',
+      ['bordado infantil', 'matriz de bordado bebê', 'bordado animais'], { s: 41, pop: 62, d: '2026-08-14', pal: 3, pat: 3 }],
+    ['brasao-minimalista', 'Matriz Brasão Minimalista', 'matrizes-de-bordado', '', 29, 0,
+      'Matriz de brasão em linhas finas para uniformes, bonés e camisas polo. Acompanha versões para peito e costas, com contornos limpos e poucas trocas de cor, o que reduz o tempo de produção.',
+      ['brasão para bordar', 'matriz bordado uniforme', 'bordado minimalista'], { s: 77, pop: 70, d: '2026-07-03', pal: 6, pat: 0 }],
+    ['mini-bordados-gratis', 'Mini Bordados Grátis', 'matrizes-de-bordado', 'bordados-florais', 0, 0,
+      'Três matrizes gratuitas para você testar a qualidade das nossas programações: uma flor, uma folha e um coração. Formatos DST, PES e JEF, com mapa de cores de linha.',
+      ['matriz de bordado grátis', 'bordado grátis DST', 'matrizes gratuitas'], { s: 640, pop: 97, d: '2026-05-10', pal: 7, pat: 4 }],
+
+    ['simbolos-vivos', 'Pack Símbolos Vivos', 'arquivos-vetoriais', 'simbolos-e-icones', 79, 59,
+      '60 símbolos vetoriais prontos para personalizar e transformar em logotipos, ícones de marca e elementos de identidade visual. Os arquivos são organizados em camadas, com cores editáveis e uso comercial liberado.',
+      ['símbolos vetoriais', 'vetor para logotipo', 'pack de símbolos AI'], { f: 1, s: 410, pop: 88, d: '2026-08-02', pal: 2, pat: 0 }],
+    ['icones-de-oficio', 'Ícones de Ofício', 'arquivos-vetoriais', 'simbolos-e-icones', 49, 0,
+      '120 ícones vetoriais de profissões e ofícios, desenhados em grade consistente e ideais para materiais de pequenos negócios, cardápios e sinalização. Estilo preenchido e em linha no mesmo pacote.',
+      ['ícones vetoriais', 'ícones de profissões', 'vetor SVG ícones'], { s: 180, pop: 74, d: '2026-06-18', pal: 4, pat: 5 }],
+    ['fauna-tropical', 'Ilustrações Fauna Tropical', 'arquivos-vetoriais', 'ilustracoes-vetoriais', 69, 0,
+      '24 ilustrações vetoriais de aves e animais tropicais em estilo recortado e colorido, prontas para estampar, imprimir ou usar em identidades visuais. Todas as formas são vetores editáveis, sem imagens embutidas.',
+      ['ilustração vetorial animais', 'vetor fauna tropical', 'ilustrações AI EPS'], { n: 1, s: 74, pop: 76, d: '2026-10-22', pal: 3, pat: 4 }],
+    ['molduras-ornamentos-gratis', 'Molduras e Ornamentos Grátis', 'arquivos-vetoriais', '', 0, 0,
+      'Pacote gratuito com 15 molduras e ornamentos vetoriais para convites, diplomas e papelaria. Arquivos em AI, EPS e SVG, com traço editável.',
+      ['molduras vetoriais grátis', 'ornamentos vetor', 'vetor grátis convite'], { s: 520, pop: 93, d: '2026-04-08', pal: 6, pat: 2 }],
+
+    ['jardim-tropical', 'Estampa Jardim Tropical', 'estampas', 'estampas-tropicais', 59, 45,
+      'Estampa contínua de folhagens e flores tropicais com repetição perfeita, entregue em alta resolução e em vetor. Pronta para tecidos, papéis de parede e produtos sublimados.',
+      ['estampa tropical', 'estampa para tecido', 'estampa contínua folhagem'], { f: 1, s: 205, pop: 89, d: '2026-09-12', pal: 1, pat: 0 }],
+    ['folhagem-noturna', 'Estampa Folhagem Noturna', 'estampas', 'estampas-tropicais', 49, 0,
+      'Estampa de folhas em tons escuros com repetição perfeita, ideal para moda, almofadas e embalagens. Inclui versões em três paletas para combinar com diferentes coleções.',
+      ['estampa folhas escuras', 'estampa para moda', 'estampa para almofada'], { n: 1, s: 38, pop: 66, d: '2026-11-02', pal: 5, pat: 2 }],
+    ['padroes-geometricos-vol1', 'Padrões Geométricos Vol. 1', 'estampas', 'estampas-geometricas', 39, 0,
+      'Dez padrões geométricos contínuos, com formas simples e paleta contrastante. Arquivos em vetor com cores editáveis, prontos para tecidos, papelaria e embalagens.',
+      ['padrões geométricos', 'estampa geométrica vetor', 'pattern geométrico'], { s: 156, pop: 72, d: '2026-07-20', pal: 4, pat: 1 }],
+    ['kit-sublimacao-20', 'Kit Estampas para Sublimação', 'estampas', '', 89, 69,
+      'Vinte estampas em alta resolução (300 dpi) preparadas para sublimação em canecas, camisetas e almofadas, com guias de sangria e margens de segurança.',
+      ['estampas para sublimação', 'arte para sublimação', 'estampas 300 dpi'], { f: 1, s: 96, pop: 80, d: '2026-10-05', pal: 7, pat: 5 }],
+
+    ['catalogo-produtos', 'Template Catálogo de Produtos', 'diagramacao-e-layout', 'catalogos-e-portfolios', 99, 0,
+      'Template de catálogo em 24 páginas com grids flexíveis, capa, sumário e fichas de produto. Diagramado em InDesign com estilos de parágrafo e caracteres organizados para você trocar textos e fotos com rapidez.',
+      ['template de catálogo', 'diagramação de catálogo InDesign', 'catálogo de produtos editável'], { f: 1, s: 119, pop: 85, d: '2026-10-01', pal: 5, pat: 0 }],
+    ['kit-papelaria', 'Kit Papelaria Completa', 'diagramacao-e-layout', 'papelaria-e-impressos', 79, 59,
+      'Kit de papelaria com papel timbrado, envelope, cartão de visita, pasta e etiqueta, diagramados e prontos para personalizar. Arquivos com sangria, marcas de corte e versões em CMYK.',
+      ['papelaria editável', 'template papel timbrado', 'cartão de visita editável'], { s: 140, pop: 78, d: '2026-09-02', pal: 0, pat: 4 }],
+    ['cardapio-editavel', 'Cardápio Editável A4 e A3', 'diagramacao-e-layout', 'papelaria-e-impressos', 49, 0,
+      'Modelo de cardápio em A4 e A3 com seções para entradas, pratos, bebidas e sobremesas, diagramado para impressão e uso digital. Tipografia legível e hierarquia clara.',
+      ['modelo de cardápio', 'cardápio editável InDesign', 'diagramação de cardápio'], { n: 1, s: 52, pop: 69, d: '2026-11-06', pal: 2, pat: 3 }],
+    ['portfolio-pdf', 'Modelo de Portfólio PDF', 'diagramacao-e-layout', 'catalogos-e-portfolios', 69, 0,
+      'Portfólio de 20 páginas para designers e estúdios, com layouts de projetos, páginas de processo e contato. Exporta em PDF leve para envio por e-mail ou WhatsApp.',
+      ['modelo de portfólio', 'portfólio para designer', 'template portfólio PDF'], { s: 88, pop: 73, d: '2026-08-26', pal: 6, pat: 1 }]
+  ];
+
+  const products = raw.map(([id, name, cat, colId, price, sale, description, keywords, o]) => {
+    const d = D[cat], c = categories.find(x => x.id === cat), free = price === 0;
+    const formats = d.formats.slice(0, free ? 3 : d.formats.length);
+    return {
+      id, slug: id, name, categoryId: cat, collectionId: colId || '',
+      price, salePrice: sale || 0, description,
+      formats, software: d.software.slice(), includes: d.includes.slice(), license: free ? LIC_FREE : LIC,
+      seoTitle: trunc(name + ' | ' + c.shortName, 60),
+      metaDescription: trunc(description.split('. ')[0] + '. Formatos: ' + formats.join(', ') + '. Download digital.', 158),
+      imageAlt: 'Prévia de ' + name + ' — ' + c.shortName.toLowerCase() + ' em ' + formats[0],
+      keywords, isFeatured: !!o.f, isNew: !!o.n, active: true,
+      sales: o.s || 0, popularity: o.pop || 0, createdAt: o.d,
+      art: { palette: o.pal, pattern: o.pat, kind: d.kind },
+      images: [], demo: true
+    };
+  });
+
+  /* ---------- Serviços de design ---------- */
+  const serviceTypes = [
+    { id: 'vetorizacao', name: 'Vetorização de arquivos' },
+    { id: 'bordado', name: 'Programação de matrizes de bordado' },
+    { id: 'conversao', name: 'Conversão de arquivos em formatos editáveis' },
+    { id: 'diagramacao', name: 'Diagramação e layout' },
+    { id: 'impressao', name: 'Preparação de artes para impressão' },
+    { id: 'especial', name: 'Projetos especiais de design' }
+  ];
+  const svc = (order, id, typeId, name, summary, description, conditions, price, priceNote, kw, art) => ({
+    id, slug: id, typeId, name, summary, description, conditions, price, priceNote,
+    seoTitle: trunc(name + ' sob encomenda', 60),
+    metaDescription: trunc(summary + ' Peça seu orçamento pelo WhatsApp.', 158),
+    imageAlt: 'Exemplo do serviço: ' + name, image: '', keywords: kw, published: true, order, art, demo: true
+  });
+  const services = [
+    svc(1, 'vetorizacao-de-logotipo', 'vetorizacao', 'Vetorização de logotipo e arte', 'Transformamos logotipos, desenhos e artes em baixa qualidade em vetores limpos e editáveis.',
+      'Redesenhamos sua imagem (JPG, PNG ou foto) em curvas vetoriais precisas, prontas para ampliar sem perder qualidade. Entregamos em AI, EPS, SVG e PDF, com cores organizadas e versões positiva e negativa quando necessário.',
+      'Prazo médio de 2 a 3 dias úteis\nAté 2 ajustes inclusos\nEnvio por e-mail ou WhatsApp\nPagamento combinado após a aprovação do orçamento', 60, 'a partir de', ['vetorização de logotipo', 'vetorizar imagem', 'redesenho vetorial'], { palette: 2, pattern: 0, kind: 'marks' }),
+    svc(2, 'vetorizacao-de-ilustracao', 'vetorizacao', 'Vetorização de ilustração complexa', 'Vetorização detalhada de ilustrações, mapas e artes com muitos elementos.',
+      'Indicado para artes com muitos detalhes, texturas e degradês. Avaliamos o arquivo e informamos o valor e o prazo antes de começar.',
+      'Orçamento individual após análise do arquivo\nAjustes combinados no orçamento', 0, '', ['vetorização de ilustração', 'vetorizar desenho'], { palette: 6, pattern: 2, kind: 'organic' }),
+    svc(3, 'matriz-de-bordado-personalizada', 'bordado', 'Programação de matriz de bordado personalizada', 'Programamos a matriz do seu desenho para a sua máquina, com teste de bordado.',
+      'Transformamos logotipos e desenhos em matrizes de bordado no formato da sua máquina (DST, PES, JEF, EXP e outros). Ajustamos densidade, ordem de pontos e trocas de cor para o tecido e o tamanho desejados.',
+      'Informe a máquina, o tecido e o tamanho final\nTeste de bordado recomendado para peças em série\nPrazo médio de 2 a 4 dias úteis\nPagamento combinado após aprovação do orçamento', 45, 'a partir de', ['programação de matriz de bordado', 'matriz de bordado personalizada', 'digitalização de bordado'], { palette: 0, pattern: 1, kind: 'stitch' }),
+    svc(4, 'conversao-de-arquivos-editaveis', 'conversao', 'Conversão de arquivos para formatos editáveis', 'Convertemos PDFs, imagens e arquivos fechados em formatos que você consegue editar.',
+      'Recriamos arquivos de PDF, imagem ou programas diferentes em formatos editáveis (AI, CDR, INDD, SVG e outros), preservando medidas, cores e tipografia sempre que possível.',
+      'Informe o formato de origem e o de destino\nFontes podem ser substituídas quando não estiverem disponíveis\nPrazo médio de 1 a 3 dias úteis', 35, 'a partir de', ['converter PDF em editável', 'conversão de arquivo CDR AI', 'arquivo editável'], { palette: 4, pattern: 3, kind: 'convert' }),
+    svc(5, 'diagramacao-de-catalogo-revista', 'diagramacao', 'Diagramação de catálogo, revista e livro', 'Diagramação profissional para catálogos, revistas, livros e materiais institucionais.',
+      'Organizamos textos e imagens em páginas equilibradas, com grids, estilos tipográficos e arquivos prontos para a gráfica ou para o digital.',
+      'Orçamento por número de páginas e complexidade\nVocê fornece textos e imagens\nPDF final e arquivos editáveis inclusos', 0, '', ['diagramação de catálogo', 'diagramação de revista', 'diagramador freelancer'], { palette: 5, pattern: 0, kind: 'catalog' }),
+    svc(6, 'preparacao-de-arte-para-impressao', 'impressao', 'Preparação de arte para impressão', 'Ajustamos seu arquivo para sair certo na gráfica: sangria, cores, resolução e fechamento.',
+      'Revisamos e preparamos artes para impressão: conversão para CMYK, sangria, marcas de corte, resolução e fontes convertidas em curvas. Evite retrabalho e desperdício na gráfica.',
+      'Informe o tipo de impressão e o tamanho final\nPrazo médio de 1 dia útil\nPDF pronto para a gráfica incluso', 40, 'a partir de', ['preparar arte para impressão', 'arte final gráfica', 'fechamento de arquivo'], { palette: 7, pattern: 4, kind: 'print' }),
+    svc(7, 'projeto-especial-de-design', 'especial', 'Projeto especial de design', 'Projetos sob medida: identidade, embalagens, kits promocionais e muito mais.',
+      'Tem uma ideia fora do comum? Contamos como podemos ajudar e fazemos uma proposta personalizada, com escopo, prazo e valor combinados com você.',
+      'Escopo definido em conversa\nProposta com etapas e prazos\nSem pagamento antecipado obrigatório', 0, '', ['projeto de design personalizado', 'design sob encomenda'], { palette: 1, pattern: 5, kind: 'brandboard' })
+  ];
+
+  const settings = {
+    whatsapp: cfg.whatsapp || '5541991460560',
+    whatsappMessage: 'Olá! Gostaria de um orçamento na FEITO DA MARCA.'
+  };
+
+  F.seed = { version: 2, settings, serviceTypes, categories, collections, products, services };
+})();
+
+</script>
+<script>
+window.FDM_CATALOG={"version":2,"source":"sheet","settings":{"whatsapp":"5541991460560","whatsappMessage":"Olá! Gostaria de um orçamento na FEITO DA MARCA.","email":"contato@feitodamarca.com"},"serviceTypes":[{"id":"vetorizacao","name":"Vetorização de arquivos"},{"id":"bordado","name":"Programação de matrizes de bordado"},{"id":"conversao","name":"Conversão de arquivos em formatos editáveis"},{"id":"diagramacao","name":"Diagramação e layout"},{"id":"impressao","name":"Preparação de artes para impressão"},{"id":"especial","name":"Projetos especiais de design"}],"categories":[{"id":"matrizes-de-bordado","slug":"matrizes-de-bordado","name":"Matrizes de bordado","shortName":"Matriz de bordado","description":"Matrizes de bordado programadas para máquinas domésticas e industriais, com versões para vários tamanhos de bastidor e mapa de cores de linha.","seoTitle":"Matrizes de bordado prontas para baixar","seoDescription":"Compre matrizes de bordado programadas para máquinas domésticas e industriais, em DST, PES, JEF e EXP. Download digital imediato.","image":"","order":1,"art":{"palette":0,"pattern":1}},{"id":"arquivos-vetoriais","slug":"arquivos-vetoriais","name":"Arquivos vetoriais","shortName":"Arquivo vetorial","description":"Símbolos, ícones, ilustrações e ornamentos em vetor, com camadas organizadas e cores editáveis.","seoTitle":"Arquivos vetoriais editáveis (AI, EPS, SVG)","seoDescription":"Arquivos vetoriais prontos para editar: símbolos, ícones, ilustrações e ornamentos em AI, EPS, SVG e PDF, com licença de uso comercial.","image":"","order":2,"art":{"palette":2,"pattern":2}},{"id":"estampas","slug":"estampas","name":"Estampas","shortName":"Estampa digital","description":"Estampas contínuas e padrões para tecidos, papelaria, embalagens e produtos sublimados.","seoTitle":"Estampas contínuas para tecidos e sublimação","seoDescription":"Estampas e padrões contínuos em alta resolução e vetor, prontos para tecidos, papelaria, embalagens e sublimação.","image":"","order":3,"art":{"palette":3,"pattern":0}},{"id":"diagramacao-e-layout","slug":"diagramacao-e-layout","name":"Diagramação e layout de projetos gráficos","shortName":"Template de diagramação","description":"Templates diagramados de catálogos, papelaria, cardápios e portfólios, prontos para editar e imprimir.","seoTitle":"Diagramação e layout: templates editáveis","seoDescription":"Templates de diagramação e layout para catálogos, papelaria, cardápios e portfólios em InDesign e PDF, prontos para personalizar e imprimir.","image":"","order":4,"art":{"palette":5,"pattern":3}}],"collections":[],"products":[{"id":"estampa-sagrada-familia","slug":"estampa-sagrada-familia","name":"Estampa Sagrada Família","categoryId":"estampas","collectionId":"","price":0,"salePrice":0,"description":"Estampa Sagrada Família em arquivo JPG, disponível para download gratuito. Use para testar em camisetas, canecas e outras peças personalizadas. Gostou? Conheça os demais arquivos e os serviços sob medida da FEITO DA MARCA.","formats":["JPG"],"software":["Qualquer editor de imagens"],"includes":["1 arquivo JPG da estampa"],"license":"","seoTitle":"Estampa Sagrada Família grátis (JPG)","metaDescription":"Baixe grátis a Estampa Sagrada Família em JPG. Arquivo pronto para testar em camisetas, canecas e peças personalizadas. FEITO DA MARCA.","imageAlt":"Prévia da Estampa Sagrada Família aplicada em camiseta","keywords":["estampa","sagrada família","estampa gratuita","estampa para camiseta","JPG"],"isFeatured":true,"isNew":true,"active":true,"sales":0,"popularity":1,"createdAt":"2026-12-05","art":{"palette":0,"pattern":4},"images":["https://drive.google.com/thumbnail?id=1wL3cAiHdY2tPGft8gy6CY3SQpV1VA_Qm&sz=w1200"],"buyUrl":"","downloadUrl":"https://drive.google.com/uc?export=download&id=1uHeBwvOFmcpq0R62FBNwTibADyLQlzVz"}],"services":[]};
+</script>
+<script>
+/* SEO e URLs — funções puras, usadas no navegador e no gerador estático (tools/build-static.js).
+ * Também serão reaproveitadas pela futura Edge Function que gera o sitemap a partir do banco.
+ */
+(function () {
+  const F = (window.FDM = window.FDM || {});
+  const cfg = () => F.config || {};
+
+  const slugify = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'item';
+  const trunc = (s, n) => { s = String(s || ''); return s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…'; };
+  const abs = p => String(cfg().siteUrl || '').replace(/\/+$/, '') + p;
+  const xmlEsc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
+  const fullTitle = t => (t.length <= 44 ? t + ' | FEITO DA MARCA' : t);
+
+  /* Caminhos canônicos (URLs amigáveis e indexáveis) */
+  const base = () => String(cfg().base || '').replace(/\/+$/, '');   // ex.: '/loja' (a loja mora dentro do site do estúdio)
+  const raw = {
+    home: () => '/', shop: () => '/produtos/', categories: () => '/categorias/',
+    category: c => '/categoria/' + c.slug + '/', collection: c => '/colecao/' + c.slug + '/', product: p => '/produto/' + p.slug + '/',
+    services: () => '/servicos/', service: s => '/servicos/' + s.slug + '/', favs: () => '/favoritos/', checkout: () => '/checkout/'
+  };
+  const paths = {}; Object.keys(raw).forEach(k => { paths[k] = (a) => base() + raw[k](a); });
+  /* Dois modos de link: protótipo navegável (#/…) e site pré-renderizado (/…) */
+  const toHash = p => '#' + (p === '/' ? '/' : p.replace(/\/$/, ''));
+  const mk = (fn, P) => ({
+    home: () => fn(P.home()), shop: qs => fn(P.shop()) + (qs ? '?' + qs : ''), categories: () => fn(P.categories()),
+    category: c => fn(P.category(c)), collection: c => fn(P.collection(c)), product: p => fn(P.product(p)),
+    services: () => fn(P.services()), service: s => fn(P.service(s)), favs: () => fn(P.favs()), checkout: () => fn(P.checkout())
+  });
+  const links = { hash: mk(toHash, raw), path: mk(p => p, paths) };
+  links.hash.shop = qs => '#/loja' + (qs ? '?' + qs : '');   // no protótipo a rota do catálogo é #/loja
+
+  /* ---------- Schema.org (JSON-LD) ---------- */
+  const org = () => ({ '@type': 'Organization', name: cfg().siteName || 'FEITO DA MARCA', url: abs('/') });
+  const website = () => ({
+    '@context': 'https://schema.org', '@type': 'WebSite', name: cfg().siteName, url: abs(paths.home()),
+    potentialAction: { '@type': 'SearchAction', target: abs(paths.shop()) + '?q={search_term_string}', 'query-input': 'required name=search_term_string' }
+  });
+  const organization = () => Object.assign({ '@context': 'https://schema.org' }, org());
+  const breadcrumb = items => ({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: abs(it.path) }))
+  });
+  const product = (p, cat, images) => {
+    const free = !(p.price > 0), obtainable = free ? !!p.downloadUrl : !!p.buyUrl;
+    const o = {
+      '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description, sku: p.id,
+      category: cat && cat.name, keywords: (p.keywords || []).join(', '), image: images && images.length ? images : undefined, brand: org()
+    };
+    if (obtainable) o.offers = {
+      '@type': 'Offer', url: abs(paths.product(p)), priceCurrency: 'BRL', price: String(p.salePrice > 0 && p.salePrice < p.price ? p.salePrice : p.price),
+      availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', seller: org()
+    };
+    return o;
+  };
+  const itemList = (name, description, path, entries) => ({
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name, description, url: abs(path),
+    mainEntity: { '@type': 'ItemList', numberOfItems: entries.length, itemListElement: entries.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.name, url: abs(e.path) })) }
+  });
+  const service = (s, typeName) => {
+    const o = { '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.description, serviceType: typeName, provider: org(), areaServed: 'BR', url: abs(paths.service(s)), keywords: (s.keywords || []).join(', ') };
+    if (s.price > 0) o.offers = { '@type': 'Offer', priceCurrency: 'BRL', price: String(s.price), url: abs(paths.service(s)) };
+    return o;
+  };
+  // Seguro para incluir em <script type="application/ld+json">
+  const ldString = obj => JSON.stringify(obj).replace(/</g, '\\u003c');
+
+  /* ---------- sitemap.xml e robots.txt (dinâmicos: gerados a partir do repositório) ---------- */
+  function sitemapXml(repo) {
+    const urls = [];
+    const add = (path, lastmod, pri) => urls.push({ loc: abs(path), lastmod, pri });
+    add(paths.home(), null, '1.0'); add(paths.shop(), null, '0.9'); add(paths.categories(), null, '0.7'); add(paths.services(), null, '0.8');
+    repo.categories().forEach(c => add(paths.category(c), null, '0.8'));
+    repo.collections().forEach(c => add(paths.collection(c), null, '0.7'));
+    repo.products().forEach(p => add(paths.product(p), p.createdAt, '0.9'));
+    repo.services().forEach(s => add(paths.service(s), null, '0.7'));
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      urls.map(u => `  <url><loc>${xmlEsc(u.loc)}</loc>${u.lastmod ? `<lastmod>${xmlEsc(u.lastmod)}</lastmod>` : ''}<priority>${u.pri}</priority></url>`).join('\n') + '\n</urlset>\n';
+  }
+  const robotsTxt = () => 'User-agent: *\nAllow: /\nDisallow: ' + paths.checkout() + '\nDisallow: ' + paths.favs() + '\n\nSitemap: ' + abs(base() + '/sitemap.xml') + '\n';
+
+  F.seo = { base, slugify, trunc, abs, xmlEsc, fullTitle, paths, links, ld: { website, organization, breadcrumb, product, itemList, service, str: ldString }, sitemapXml, robotsTxt };
+})();
+
+</script>
+<script>
+/* FEITO DA MARCA — marca oficial.
+ * Os caminhos vetoriais abaixo vêm do SVG oficial fornecido (símbolo e logotipo). NÃO redesenhar nem editar.
+ * Só a cor muda (currentColor) e a escala é sempre proporcional.
+ *   Versão principal : símbolo + logotipo  -> FDM.logo('full')
+ *   Versão secundária: só o logotipo       -> FDM.logo('type')
+ */
+(function () {
+  const F = (window.FDM = window.FDM || {});
+  const SYM = "M731.989,328.315C717.849,358.226 765.097,317.053 787.075,323.873C796.157,326.692 807.097,332.901 821.473,336.162C823.73,336.674 874.211,344.047 863.505,354.118C859.718,357.681 827.082,353.137 722.336,355.727C706.466,356.119 698.952,358.87 702.325,346.832C703.033,344.305 703.82,344.66 715.205,316.666C718,309.794 719.608,309.888 803.291,287.657C831.418,280.185 826.22,296.437 839.44,308.302C840.192,308.977 858.772,335.671 851.739,334.832C835.12,332.85 805.887,320.461 802.041,318.831C790.134,313.784 788.048,307.958 737.545,323.426C732.597,324.941 732.508,327.68 731.989,328.315ZM820.149,271.236C820.616,282.192 812.909,273.844 786.104,281.397C747.071,292.395 735.124,295.889 738.21,285.121C751.712,238.009 765.339,247.9 777.207,251.201C791.772,255.253 791.587,255.439 806.409,258.406C818.178,260.762 817.842,264.339 820.149,271.236Z";
+  const TXT = "M886.613,289.707L886.613,264.541L905.202,264.541L905.202,270.513L893.046,270.513L893.046,275.098L903.07,275.098L903.07,280.998L893.046,280.998L893.046,289.707L886.613,289.707ZM908.188,289.707L908.188,264.541L927.169,264.541L927.169,270.513L914.622,270.513L914.622,274.351L924.965,274.351L924.965,280.039L914.622,280.039L914.622,283.735L927.169,283.735L927.169,289.707L908.188,289.707ZM930.546,289.707L930.546,264.541L936.979,264.541L936.979,289.707L930.546,289.707ZM947.003,289.707L947.003,270.513L939.538,270.513L939.538,264.541L960.936,264.541L960.936,270.513L953.436,270.513L953.436,289.707L947.003,289.707ZM974.87,289.991C972.311,289.991 970.071,289.458 968.152,288.392C966.232,287.325 964.746,285.826 963.691,283.895C962.637,281.964 962.109,279.719 962.109,277.16C962.109,274.529 962.654,272.248 963.744,270.317C964.834,268.386 966.351,266.887 968.294,265.821C970.237,264.754 972.488,264.221 975.048,264.221C977.583,264.221 979.811,264.743 981.73,265.785C983.649,266.828 985.154,268.303 986.244,270.211C987.334,272.118 987.879,274.375 987.879,276.982C987.879,279.541 987.34,281.798 986.262,283.753C985.184,285.708 983.667,287.236 981.712,288.338C979.757,289.44 977.476,289.991 974.87,289.991ZM975.012,283.913C976.529,283.913 977.749,283.563 978.673,282.864C979.597,282.165 980.267,281.295 980.681,280.252C981.096,279.209 981.303,278.178 981.303,277.16C981.303,276.401 981.191,275.625 980.966,274.831C980.741,274.038 980.385,273.297 979.899,272.61C979.414,271.923 978.768,271.366 977.962,270.939C977.157,270.513 976.161,270.299 974.976,270.299C973.484,270.299 972.275,270.637 971.351,271.312C970.427,271.988 969.751,272.847 969.325,273.889C968.898,274.932 968.685,276.01 968.685,277.124C968.685,278.238 968.904,279.316 969.343,280.359C969.781,281.401 970.468,282.254 971.404,282.918C972.34,283.581 973.543,283.913 975.012,283.913ZM1001.564,289.707L1001.564,264.541L1011.41,264.541C1014.064,264.541 1016.356,265.009 1018.288,265.945C1020.219,266.881 1021.712,268.285 1022.766,270.157C1023.821,272.029 1024.348,274.375 1024.348,277.195C1024.348,279.944 1023.838,282.248 1022.819,284.108C1021.801,285.969 1020.331,287.367 1018.412,288.303C1016.493,289.239 1014.182,289.707 1011.481,289.707L1001.564,289.707ZM1007.997,283.806L1011.552,283.806C1013.139,283.806 1014.395,283.522 1015.32,282.953C1016.244,282.385 1016.907,281.603 1017.31,280.607C1017.713,279.612 1017.914,278.463 1017.914,277.16C1017.914,275.904 1017.719,274.766 1017.328,273.747C1016.937,272.728 1016.261,271.923 1015.302,271.33C1014.342,270.738 1013.009,270.442 1011.303,270.442L1007.997,270.442L1007.997,283.806ZM1023.957,289.707L1034.052,264.541L1040.592,264.541L1050.58,289.707L1043.649,289.707L1042.405,286.152L1032.132,286.152L1030.853,289.707L1023.957,289.707ZM1034.158,280.359L1040.378,280.359L1037.322,271.721L1034.158,280.359ZM886.613,341.187L886.613,303.974L898.649,303.974L907.742,320.268L916.782,303.974L928.345,303.974L928.345,341.187L918.832,341.187L918.832,317.482L909.424,333.828L905.692,333.828L896.126,317.482L896.126,341.187L886.613,341.187ZM931.604,341.187L946.531,303.974L956.202,303.974L970.972,341.187L960.722,341.187L958.883,335.931L943.693,335.931L941.801,341.187L931.604,341.187ZM946.689,327.363L955.887,327.363L951.367,314.591L946.689,327.363ZM974.23,341.187L974.23,303.974L989.946,303.974C991.628,303.974 993.345,304.132 995.097,304.447C996.849,304.762 998.478,305.349 999.985,306.208C1001.492,307.066 1002.7,308.302 1003.611,309.913C1004.522,311.525 1004.978,313.628 1004.978,316.221C1004.978,317.832 1004.733,319.348 1004.242,320.767C1003.752,322.186 1002.972,323.439 1001.903,324.525C1000.835,325.611 999.424,326.487 997.672,327.153L1006.292,341.187L995.465,341.187L988.316,328.625L983.744,328.625L983.744,341.187L974.23,341.187ZM983.744,320.268L989.998,320.268C990.909,320.268 991.707,320.18 992.39,320.005C993.073,319.83 993.651,319.576 994.124,319.243C994.597,318.91 994.957,318.498 995.202,318.008C995.447,317.517 995.57,316.939 995.57,316.273C995.57,315.292 995.324,314.556 994.834,314.066C994.343,313.575 993.695,313.242 992.889,313.067C992.083,312.892 991.172,312.804 990.156,312.804L983.744,312.804L983.744,320.268ZM1027.999,341.607C1024.145,341.607 1020.834,340.845 1018.065,339.321C1015.297,337.796 1013.177,335.624 1011.706,332.803C1010.234,329.983 1009.498,326.645 1009.498,322.791C1009.498,318.831 1010.26,315.406 1011.785,312.515C1013.309,309.624 1015.446,307.399 1018.197,305.84C1020.948,304.281 1024.162,303.501 1027.842,303.501C1030.75,303.501 1033.404,304.027 1035.805,305.078C1038.205,306.129 1040.158,307.706 1041.665,309.808C1043.172,311.911 1044.065,314.574 1044.346,317.797L1035.358,317.797C1034.937,316.115 1034.149,314.81 1032.993,313.882C1031.836,312.953 1030.224,312.489 1028.157,312.489C1025.95,312.489 1024.198,312.979 1022.901,313.96C1021.605,314.942 1020.685,316.186 1020.142,317.692C1019.598,319.199 1019.327,320.758 1019.327,322.37C1019.327,323.982 1019.616,325.576 1020.194,327.153C1020.772,328.73 1021.718,330.035 1023.032,331.069C1024.346,332.102 1026.107,332.619 1028.315,332.619C1029.646,332.619 1030.803,332.418 1031.784,332.015C1032.765,331.612 1033.579,331.016 1034.228,330.228C1034.876,329.439 1035.323,328.485 1035.568,327.363L1044.766,327.363C1044.556,330.517 1043.645,333.154 1042.033,335.274C1040.421,337.394 1038.38,338.979 1035.91,340.03C1033.439,341.082 1030.803,341.607 1027.999,341.607ZM1043.82,341.187L1058.747,303.974L1068.418,303.974L1083.188,341.187L1072.938,341.187L1071.099,335.931L1055.909,335.931L1054.017,341.187L1043.82,341.187ZM1058.905,327.363L1068.103,327.363L1063.583,314.591L1058.905,327.363Z";
+  const VB = { full: '701.53 248.04 381.66 108.23', type: '886.61 264.22 196.58 77.39' };
+
+  // Markup do sprite (também usado pelo gerador estático, sem DOM)
+  F.brandSprite = function () {
+    return '<div id="fdm-sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0"><defs>' +
+      '<g id="fdm-sym" fill="currentColor" fill-rule="evenodd"><path d="' + SYM + '"/></g>' +
+      '<g id="fdm-txt" fill="currentColor" fill-rule="evenodd"><path d="' + TXT + '"/></g></defs></svg></div>';
+  };
+  F.logo = function (kind) {
+    const k = kind === 'type' ? 'type' : 'full';
+    return '<svg class="brand brand--' + k + '" viewBox="' + VB[k] + '" role="img" aria-label="FEITO DA MARCA" focusable="false">' +
+      (k === 'full' ? '<use href="#fdm-sym"/>' : '') + '<use href="#fdm-txt"/></svg>';
+  };
+  if (typeof document !== 'undefined') {
+    if (!document.getElementById('fdm-sprite')) document.body.insertAdjacentHTML('afterbegin', F.brandSprite());
+    // Preenche marcações estáticas: <span data-logo="full|type"></span>
+    document.querySelectorAll('[data-logo]:empty').forEach(el => { el.innerHTML = F.logo(el.getAttribute('data-logo')); });
+  }
+})();
+
+</script>
+<script>
+/* Capas de demonstração em SVG — uma composição por tipo de produto, na paleta oficial.
+ * São ARTES PROVISÓRIAS: quando o produto/coleção/serviço tem imagem real (enviada no admin ou
+ * no futuro, no Supabase Storage), ela tem prioridade. Nenhuma imagem externa é carregada.
+ * Funciona também em Node (gerador estático): coverSvg() devolve o SVG como texto.
+ */
+(function () {
+  const F = (window.FDM = window.FDM || {});
+
+  function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(seed) {
+    let a = seed;
+    return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  const n = v => Math.round(v * 10) / 10;
+  const L = '#C9FF2E', K = '#090909', P = '#F4F0E6', Pk = '#FF4FA3';
+  const PAL = [[L, K, P, Pk], [K, L, P, Pk], [P, K, L, Pk], [Pk, K, P, L], [P, K, Pk, L], [K, P, L, Pk], [L, K, Pk, P], [Pk, K, L, P]];
+  const FONT = 'Arial Black,Helvetica Neue,Arial,sans-serif';
+
+  const R = (x, y, w, h, f, rx, ex) => `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" fill="${f}"${rx ? ` rx="${rx}"` : ''}${ex || ''}/>`;
+  const C = (x, y, r, f, ex) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${f}"${ex || ''}/>`;
+  const PL = (pts, f, ex) => `<polygon points="${pts}" fill="${f}"${ex || ''}/>`;
+  const PA = (d, f, ex) => `<path d="${d}" fill="${f}"${ex || ''}/>`;
+  const T = (x, y, s, f, txt, ex) => `<text x="${x}" y="${y}" font-family="${FONT}" font-weight="900" font-size="${s}" fill="${f}"${ex || ''}>${txt}</text>`;
+  const G = (tr, inner) => `<g transform="${tr}">${inner}</g>`;
+  const bars = (x, y, w, cnt, gap, f, h) => { let s = ''; for (let i = 0; i < cnt; i++) s += R(x, y + i * gap, i === cnt - 1 ? w * 0.6 : w, h, f, h / 2); return s; };
+
+  function blob(cx, cy, rad, pts, r, f) {
+    const p = [];
+    for (let i = 0; i < pts; i++) { const a = (i / pts) * 6.2832, d = rad * (0.72 + 0.28 * r()); p.push([cx + Math.cos(a) * d, cy + Math.sin(a) * d]); }
+    const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    let d = 'M' + mid(p[pts - 1], p[0]).map(n).join(' ');
+    for (let i = 0; i < pts; i++) { const m = mid(p[i], p[(i + 1) % pts]); d += ` Q${n(p[i][0])} ${n(p[i][1])} ${n(m[0])} ${n(m[1])}`; }
+    return PA(d + 'Z', f);
+  }
+  function mark(i, x, y, fg, ac) {
+    switch (i % 6) {
+      case 0: return C(x - 18, y, 44, fg) + R(x + 2, y - 28, 56, 56, ac);
+      case 1: return PA(`M${x - 40} ${y + 44}V${y - 6}A40 40 0 0 1 ${x + 40} ${y - 6}V${y + 44}Z`, fg) + C(x, y + 16, 16, ac);
+      case 2: return PL(`${x - 46},${y + 40} ${x + 46},${y + 40} ${x},${y - 44}`, fg) + C(x, y + 14, 14, ac);
+      case 3: return C(x - 26, y, 26, fg) + C(x + 26, y, 26, fg) + C(x, y - 26, 26, fg) + C(x, y + 26, 26, fg) + C(x, y, 12, ac);
+      case 4: return C(x, y, 40, 'none', ` stroke="${fg}" stroke-width="16"`) + C(x + 30, y - 30, 14, ac);
+      default: return PA(`M${x - 44} ${y}A44 44 0 0 1 ${x + 44} ${y}Z`, fg) + PA(`M${x - 44} ${y + 8}A44 44 0 0 0 ${x + 44} ${y + 8}Z`, ac);
+    }
+  }
+  const docShape = (x, y, w, h, f, k) => R(x, y, w, h, f, 14) + PL(`${x + w - 46},${y} ${x + w},${y + 46} ${x + w - 46},${y + 46}`, k.bg, ' opacity=".55"');
+
+  /* ---------- composições (tela 600×750) ---------- */
+  const KINDS = {
+    brandboard(k) {
+      let s = R(80, 80, 440, 590, k.a, 6) + C(220, 220, 92, k.ink) + PA('M128 220A92 92 0 0 1 312 220Z', k.b);
+      s += T(338, 255, 130, k.ink, 'Aa') + bars(116, 360, 260, 3, 26, k.ink, 10);
+      [k.ink, k.b, k.bg, k.ink].forEach((c, i) => { s += R(116 + i * 98, 450, 82, 82, c, i % 2 ? 41 : 10); });
+      return s + bars(116, 570, 330, 3, 24, k.ink, 8) + C(500, 110, 26, k.b);
+    },
+    marks(k, r) {
+      let s = '';
+      const order = [0, 1, 2, 3, 4, 5].sort(() => r() - 0.5), fills = [k.a, k.ink, k.b, k.a, k.b, k.ink];
+      for (let i = 0; i < 6; i++) {
+        const x = 50 + (i % 2) * 260, y = 70 + ((i / 2) | 0) * 210, f = fills[i];
+        const fg = f === k.ink ? k.a : k.ink, ac = f === k.b ? k.bg : k.b;
+        s += R(x, y, 240, 190, f, i % 3 === 0 ? 40 : 6) + mark(order[i], x + 120, y + 95, fg, ac === fg ? k.bg : ac);
+      }
+      return s;
+    },
+    print(k) {
+      let s = '';
+      [[50, 90, 90, 50], [550, 90, 510, 50], [50, 660, 90, 700], [550, 660, 510, 700]].forEach(m => { const dx = m[0] < 300 ? 1 : -1, dy = m[1] < 300 ? 1 : -1; s += `<path d="M${m[0]} ${m[1] + dy * 40}V${m[1]}H${m[0] + dx * 40}" fill="none" stroke="${k.ink}" stroke-width="3"/>`; });
+      s += G('rotate(-12 300 220)', R(130, 120, 340, 200, k.ink, 8) + C(200, 220, 38, k.b) + R(262, 190, 150, 14, k.a, 7) + R(262, 220, 110, 14, k.a, 7));
+      s += G('rotate(7 300 400)', R(130, 300, 340, 200, k.b, 8) + PA('M170 460V400A30 30 0 0 1 230 400V460Z', k.ink) + R(262, 360, 150, 14, k.ink, 7) + R(262, 390, 110, 14, k.ink, 7));
+      return s + G('rotate(-3 300 580)', R(130, 480, 340, 200, k.a, 8) + C(200, 580, 34, k.ink) + R(262, 550, 150, 14, k.ink, 7) + R(262, 580, 110, 14, k.ink, 7, ' opacity=".5"'));
+    },
+    organic(k, r) {
+      let s = blob(210, 250, 190, 7, r, k.a) + blob(390, 430, 200, 6, r, k.b) + blob(250, 560, 150, 7, r, k.ink);
+      s += `<path d="M300 700C300 560 350 420 420 300" fill="none" stroke="${k.ink}" stroke-width="10" stroke-linecap="round"/>`;
+      for (let i = 0; i < 5; i++) { const t = i / 4, x = 300 + t * 120, y = 640 - t * 340, dx = i % 2 ? 40 : -40; s += G(`rotate(${dx} ${n(x)} ${n(y)})`, `<ellipse cx="${n(x + dx)}" cy="${n(y)}" rx="46" ry="20" fill="${i % 2 ? k.a : k.b}"/>`); }
+      return s + C(440 + r() * 60, 120, 38, k.ink);
+    },
+    shapes(k, r) {
+      let s = '';
+      const cols = [k.ink, k.a, k.b];
+      for (let row = 0; row < 5; row++) for (let col = 0; col < 4; col++) {
+        const x = 90 + col * 140 + (r() - 0.5) * 24, y = 100 + row * 132 + (r() - 0.5) * 24, c = cols[(r() * 3) | 0], t = (r() * 7) | 0;
+        if (t === 0) s += C(x, y, 46, c);
+        else if (t === 1) s += PA(`M${n(x - 48)} ${n(y + 24)}A48 48 0 0 1 ${n(x + 48)} ${n(y + 24)}Z`, c);
+        else if (t === 2) s += PA(`M${n(x - 44)} ${n(y + 44)}V${n(y - 44)}A88 88 0 0 1 ${n(x + 44)} ${n(y + 44)}Z`, c);
+        else if (t === 3) s += C(x, y, 38, 'none', ` stroke="${c}" stroke-width="16"`);
+        else if (t === 4) s += R(x - 14, y - 46, 28, 92, c, 4) + R(x - 46, y - 14, 92, 28, c, 4);
+        else if (t === 5) s += `<path d="M${n(x - 50)} ${n(y)}q25 -34 50 0t50 0" fill="none" stroke="${c}" stroke-width="14" stroke-linecap="round"/>`;
+        else s += G(`rotate(45 ${n(x)} ${n(y)})`, R(x - 34, y - 34, 68, 68, c, 6));
+      }
+      return s;
+    },
+    stitch(k) {
+      let s = C(300, 395, 240, k.ink) + C(300, 395, 222, k.a) + R(270, 120, 60, 40, k.ink, 8);
+      const st = (c, w) => ` stroke="${c}" stroke-width="${w}" stroke-dasharray="12 9" stroke-linecap="round"`;
+      for (let i = 0; i < 8; i++) s += G(`rotate(${i * 45} 300 395)`, `<ellipse cx="300" cy="295" rx="44" ry="90" fill="none"${st(i % 2 ? k.ink : k.b, 7)}/>`);
+      return s + C(300, 395, 50, k.b) + C(300, 395, 50, 'none', st(k.ink, 6)) + C(300, 395, 190, 'none', st(k.ink, 5));
+    },
+    pattern(k, r, p) {
+      const geo = (((p.art && p.art.pattern) || 0) % 2) === 1;
+      let s = '';
+      const cols = [k.ink, k.a, k.b];
+      for (let row = 0; row < 8; row++) for (let col = 0; col < 6; col++) {
+        const x = col * 120 + (row % 2 ? 60 : 0), y = row * 100 + 30, even = (row + col) % 2 === 0, c1 = cols[(row + col) % 3], c2 = cols[(row + col + 1) % 3];
+        if (!geo) {
+          if (even) s += C(x - 18, y, 17, c1) + C(x + 18, y, 17, c1) + C(x, y - 18, 17, c1) + C(x, y + 18, 17, c1) + C(x, y, 9, c2);
+          else s += G(`rotate(-35 ${x} ${y})`, `<ellipse cx="${x}" cy="${y}" rx="44" ry="17" fill="${c1}"/>`) + `<path d="M${x - 30} ${y + 14}L${x + 30} ${y - 14}" stroke="${c2}" stroke-width="4" stroke-linecap="round"/>`;
+        } else {
+          const t = (row * 3 + col) % 4;
+          if (t === 0) s += PA(`M${x - 40} ${y + 20}A40 40 0 0 1 ${x + 40} ${y + 20}Z`, c1);
+          else if (t === 1) s += G(`rotate(45 ${x} ${y})`, R(x - 24, y - 24, 48, 48, c1, 4));
+          else if (t === 2) s += C(x, y, 24, 'none', ` stroke="${c1}" stroke-width="12"`);
+          else s += R(x - 10, y - 32, 20, 64, c1, 3) + R(x - 32, y - 10, 64, 20, c1, 3);
+        }
+      }
+      return s;
+    },
+    catalog(k) {
+      let s = G('rotate(5 300 560)', R(60, 430, 480, 250, k.ink, 6) + R(80, 450, 210, 210, k.b, 4) + R(310, 450, 210, 210, k.a, 4));
+      s += G('rotate(-6 300 300)', R(50, 110, 250, 370, k.a, 4) + R(300, 110, 250, 370, k.a, 4) + R(298, 110, 4, 370, k.ink, 0, ' opacity=".3"'));
+      s += R(74, 136, 202, 170, k.b, 4) + C(175, 221, 52, k.ink) + R(74, 330, 120, 16, k.ink, 8) + bars(74, 366, 202, 3, 26, k.ink, 9);
+      s += R(326, 136, 96, 96, k.ink, 4) + R(432, 136, 96, 96, k.b, 4) + R(326, 244, 96, 96, k.bg, 4) + C(480, 292, 40, k.ink) + bars(326, 366, 202, 3, 26, k.ink, 9);
+      return s;
+    },
+    convert(k) {
+      let s = G('rotate(-6 160 380)', docShape(60, 250, 200, 260, k.a, k) + T(86, 400, 62, k.ink, 'PDF') + bars(86, 430, 120, 2, 24, k.ink, 9));
+      s += G('rotate(5 440 380)', docShape(340, 250, 200, 260, k.b, k) + T(374, 400, 76, k.ink, 'AI') + bars(366, 430, 120, 2, 24, k.ink, 9));
+      s += `<path d="M262 390H338M316 364L342 390L316 416" fill="none" stroke="${k.ink}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`;
+      return s + C(120, 150, 36, k.ink) + C(480, 590, 44, k.a);
+    },
+    doc(k) {
+      let s = G('rotate(-8 300 330)', R(120, 120, 290, 400, k.b, 8)) + G('rotate(5 300 330)', R(150, 140, 290, 400, k.ink, 8));
+      s += R(180, 170, 290, 420, k.a, 8) + R(210, 210, 160, 22, k.ink, 11) + bars(210, 270, 230, 5, 30, k.ink, 9);
+      return s + C(420, 610, 72, k.ink) + `<path d="M420 580V632M396 610L420 636L444 610" fill="none" stroke="${k.a}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+  };
+  const KIND = { 'matrizes-de-bordado': 'stitch', 'arquivos-vetoriais': 'marks', 'estampas': 'pattern', 'diagramacao-e-layout': 'catalog' };
+  const FALLBACK = ['shapes', 'organic', 'doc'];
+
+  /* obj = produto, coleção, categoria ou serviço: { id, name, categoryId, art:{palette,pattern,kind} }
+   * v: 0 capa · 1 detalhe (recorte) · 2 variação de cor · 3 variação de composição */
+  function build(p, v) {
+    const a = p.art || {};
+    const base = a.palette != null ? a.palette : hash(p.id) % PAL.length;
+    const pal = PAL[(base + (v === 2 ? 3 : v === 3 ? 5 : 0)) % PAL.length];
+    const k = { bg: pal[0], ink: pal[1], a: pal[2], b: pal[3] };
+    const r = rng(hash(p.id + ':' + (a.pattern || 0)) + (v === 3 ? 7 : 0));
+    let kind = a.kind || KIND[p.categoryId] || FALLBACK[hash(p.id) % 3];
+    if (!KINDS[kind]) kind = 'shapes';
+    const body = KINDS[kind](k, r, p, v);
+    const vb = v === 1 ? '110 140 380 475' : '0 0 600 750';
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="600" height="750"><rect width="600" height="750" fill="${k.bg}"/>${body}${v === 1 ? '' : `<text x="26" y="730" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="${k.ink}" opacity=".5">ARTE DEMO</text>`}</svg>`;
+  }
+  const uri = svg => 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+
+  F.coverSvg = (p, v) => build(p, v || 0);
+  F.cover = (p, v) => uri(build(p, v || 0));
+  const safeSrc = u => typeof u === 'string' && (/^data:image\/(png|jpe?g|webp|gif);/i.test(u) || /^https:\/\//i.test(u) || /^\/media\//.test(u));
+  F.safeSrc = safeSrc;
+
+  /* Imagem de produto (galeria): enviadas > capa gerada */
+  F.img = function (p, i) {
+    i = i || 0;
+    const imgs = (p.images || []).filter(safeSrc);
+    if (imgs.length && imgs[i]) return imgs[i];
+    if (imgs.length) return imgs[0];
+    return F.cover(p, i);
+  };
+  F.imgCount = p => Math.max(1, (p.images || []).filter(safeSrc).length || 4);
+  /* Imagem única de coleção, categoria ou serviço (campo "image") ou arte gerada (recorte) */
+  F.tileImg = function (o, v) { return safeSrc(o.image) ? o.image : F.cover(o, v == null ? 1 : v); };
+})();
+
+</script>
+<script>
+/* Modo planilha: transforma as abas publicadas do Google Sheets (CSV) no catálogo da loja.
+ * Funciona no navegador (atualiza a vitrine sozinha) e no Node (tools/build-static.js gera as páginas reais).
+ *
+ * Abas (cada uma publicada como CSV): produtos · colecoes · servicos · config
+ * Os nomes das colunas ignoram acentos, maiúsculas e espaços ("Preço" = "preco"). Colunas extras são ignoradas.
+ * Nada aqui é secreto: o CSV publicado é público. Nunca coloque na planilha links de arquivos PAGOS.
+ */
+(function () {
+  const F = (window.FDM = window.FDM || {});
+
+  const norm = s => String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  const keyOf = s => norm(s).replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  const slugify = s => F.seo.slugify(s);
+
+  /* ---------- CSV (RFC 4180): aspas, vírgulas e quebras de linha dentro das células ---------- */
+  function parseCsv(text) {
+    text = String(text || '').replace(/^﻿/, '');
+    const rows = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c;
+      } else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += c;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    const nonEmpty = rows.filter(r => r.some(x => String(x).trim() !== ''));
+    if (!nonEmpty.length) return [];
+    const head = nonEmpty[0].map(keyOf);
+    return nonEmpty.slice(1).filter(r => !String(r[0]).trim().startsWith('#')).map(r => {
+      const o = {}; head.forEach((h, i) => { if (h) o[h] = String(r[i] == null ? '' : r[i]).trim(); }); return o;
+    });
+  }
+
+  /* ---------- helpers de campo ---------- */
+  const get = (r, ...names) => { for (const n of names) { const v = r[n]; if (v !== undefined && v !== '') return v; } return ''; };
+  const bool = (v, def) => { if (v === '' || v == null) return def; return /^(sim|s|1|true|x|yes|y|ativo|publicado)$/i.test(norm(v)); };
+  const list = (v, commas) => String(v || '').split(commas ? /[;|\n,]+/ : /[;|\n]+/).map(x => x.trim()).filter(Boolean);
+  const hashStr = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return Math.abs(h); };
+  const art = slug => ({ palette: hashStr(slug) % 8, pattern: hashStr(slug + 'p') % 6 });
+
+  /* Preço: "R$ 29,90", "29,90", "1.234,56", "29.90", "grátis", vazio = grátis. Inválido = NaN */
+  function parsePrice(v) {
+    let s = norm(v).replace(/r\$|\s/g, '');
+    if (s === '' || /^(gratis|gratuito|free|0)$/.test(s)) return 0;
+    if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
+    else if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+    const n = Number(s);
+    return isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : NaN;
+  }
+
+  /* Google Drive: link de compartilhamento -> download direto / miniatura */
+  const driveId = u => { const m = /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=|thumbnail\?(?:[^#]*&)?id=)([\w-]{10,})/.exec(u) || /docs\.google\.com\/[^#]*[?&]id=([\w-]{10,})/.exec(u); return m ? m[1] : null; };
+  const driveDownload = id => 'https://drive.google.com/uc?export=download&id=' + id;
+  const driveThumb = (id, w) => 'https://drive.google.com/thumbnail?id=' + id + '&sz=w' + (w || 1200);
+  const httpsUrl = u => (/^https:\/\/[^\s]+$/i.test(u) ? u : '');
+
+  const baseOf = () => String((F.config && F.config.base) || '').replace(/\/+$/, '');
+  function imageUrl(v) {      // https (Drive vira miniatura), ou arquivo do próprio site (media/...)
+    v = String(v || '').trim(); if (!v) return '';
+    const id = driveId(v); if (id) return driveThumb(id);
+    if (/^https:\/\//i.test(v)) return httpsUrl(v);
+    if (/^(https?:|data:|javascript:)/i.test(v)) return '';
+    const b = baseOf(), p = '/' + v.replace(/^\/+/, '');
+    return p.startsWith(b + '/') ? p : b + p;
+  }
+
+  /* ---------- categorias e tipos de serviço: por nome, apelido ou slug ---------- */
+  const CAT_ALIASES = { 'matrizes-de-bordado': ['matriz', 'bordado'], 'arquivos-vetoriais': ['vetor', 'arquivo'], 'estampas': ['estampa'], 'diagramacao-e-layout': ['diagrama', 'layout'] };
+  function matchCategory(v, cats) {
+    const n = norm(v); if (!n) return null;
+    return cats.find(c => norm(c.slug) === n || norm(c.name) === n || norm(c.shortName) === n) ||
+      cats.find(c => (CAT_ALIASES[c.id] || []).some(a => n.includes(a))) || null;
+  }
+  const TYPE_ALIASES = [['vetorizacao', 'vetoriz'], ['bordado', 'bordado'], ['bordado', 'matriz'], ['conversao', 'convers'], ['diagramacao', 'diagrama'], ['diagramacao', 'layout'], ['impressao', 'impress'], ['especial', 'especial']];
+  function matchType(v, types) {
+    const n = norm(v);
+    const byName = types.find(t => norm(t.id) === n || norm(t.name) === n); if (byName) return byName.id;
+    const a = TYPE_ALIASES.find(x => n.includes(x[1])); return a ? a[0] : 'especial';
+  }
+  const matchCollection = (v, cols) => { const n = norm(v); return n ? cols.find(c => norm(c.name) === n || norm(c.slug) === n || c.id === n) || null : null; };
+
+  const uniq = (base, used) => { let v = base, n = 2; while (used.has(v)) v = base + '-' + n++; used.add(v); return v; };
+  const dateOf = v => {
+    v = String(v || '').trim(); let m;
+    if ((m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v))) return m[0];
+    if ((m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(v))) return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
+    return '';
+  };
+
+  /* ---------- montagem do catálogo ---------- */
+  function build(tabs, opts) {
+    opts = opts || {};
+    const seed = F.seed, warnings = [], warn = m => warnings.push(m);
+    const cats = JSON.parse(JSON.stringify(seed.categories)), types = JSON.parse(JSON.stringify(seed.serviceTypes));
+    const settings = Object.assign({}, seed.settings);
+
+    (tabs.config || []).forEach(r => {
+      const k = keyOf(get(r, 'chave', 'key', 'campo')), v = get(r, 'valor', 'value');
+      if (k === 'whatsapp' && v) settings.whatsapp = v.replace(/\D/g, '');
+      if (k === 'mensagem_whatsapp' && v) settings.whatsappMessage = v;
+      if (k === 'email' && v) settings.email = v;
+      if (k === 'licenca_padrao' && v) settings.defaultLicense = v;
+    });
+
+    const used = { col: new Set(), prod: new Set(), svc: new Set() };
+    const collections = [];
+    (tabs.colecoes || []).forEach((r, i) => {
+      const name = get(r, 'nome', 'titulo', 'colecao'); if (!name) return;
+      const cat = matchCategory(get(r, 'categoria'), cats);
+      if (!cat) { warn(`Coleção "${name}": categoria "${get(r, 'categoria')}" não reconhecida (use uma das 4). Ignorada.`); return; }
+      const slug = uniq(slugify(get(r, 'slug') || name), used.col);
+      collections.push({
+        id: slug, slug, name, categoryId: cat.id, description: get(r, 'descricao'), seoTitle: get(r, 'seo_titulo', 'titulo_seo'),
+        seoDescription: get(r, 'seo_descricao', 'meta_descricao', 'descricao_seo'), image: imageUrl(get(r, 'imagem', 'capa')),
+        published: bool(get(r, 'publicada', 'publicado', 'ativo'), true), order: Number(get(r, 'ordem')) || i + 1, art: art(slug)
+      });
+    });
+
+    const products = [], n = (tabs.produtos || []).length;
+    (tabs.produtos || []).forEach((r, i) => {
+      const name = get(r, 'titulo', 'nome', 'title', 'produto'); if (!name) return;
+      const catRaw = get(r, 'categoria', 'category'), cat = matchCategory(catRaw, cats);
+      if (!cat) { warn(`Produto "${name}": categoria "${catRaw}" não reconhecida (use: Matrizes de bordado, Arquivos vetoriais, Estampas ou Diagramação). Ignorado.`); return; }
+      const priceRaw = get(r, 'preco', 'valor', 'price'), price = parsePrice(priceRaw), saleRaw = get(r, 'preco_promocional', 'promocao', 'preco_promo');
+      if (isNaN(price)) { warn(`Produto "${name}": preço "${priceRaw}" inválido. Ignorado.`); return; }
+      let sale = saleRaw ? parsePrice(saleRaw) : 0; if (isNaN(sale) || sale >= price) { if (saleRaw) warn(`Produto "${name}": preço promocional "${saleRaw}" ignorado (deve ser menor que o preço).`); sale = 0; }
+      const linkRaw = get(r, 'link', 'url', 'link_compra', 'kiwify', 'download'), link = httpsUrl(linkRaw);
+      if (linkRaw && !link) warn(`Produto "${name}": o link precisa começar com https://. Ignorado.`);
+      let buyUrl = '', downloadUrl = '';
+      if (price === 0) { const id = driveId(link); downloadUrl = id ? driveDownload(id) : link; if (priceRaw === '' && link) warn(`Produto "${name}": preço em branco, tratado como GRÁTIS. Se for pago, preencha o preço.`); }
+      else buyUrl = link;
+      const slug = uniq(slugify(get(r, 'slug') || name), used.prod), col = matchCollection(get(r, 'colecao', 'collection'), collections);
+      if (get(r, 'colecao', 'collection') && !col) warn(`Produto "${name}": coleção "${get(r, 'colecao', 'collection')}" não existe na aba colecoes. Ficou sem coleção.`);
+      const images = [imageUrl(get(r, 'imagem', 'capa', 'image', 'foto'))].concat(list(get(r, 'imagens_extra', 'galeria', 'imagens')).map(imageUrl)).filter(Boolean);
+      products.push({
+        id: slug, slug, name, categoryId: cat.id, collectionId: col ? col.id : '', price, salePrice: sale,
+        description: get(r, 'descricao', 'description', 'descricao_completa'), formats: list(get(r, 'formatos', 'formato'), true), software: list(get(r, 'programas', 'software', 'compativel_com'), true),
+        includes: list(get(r, 'inclui', 'incluso', 'conteudo')), license: get(r, 'licenca', 'license') || settings.defaultLicense || '',
+        seoTitle: get(r, 'seo_titulo', 'titulo_seo'), metaDescription: get(r, 'meta_descricao', 'descricao_seo', 'meta_description'),
+        imageAlt: get(r, 'alt', 'texto_alternativo') || name, keywords: list(get(r, 'palavras_chave', 'keywords', 'tags'), true),
+        isFeatured: bool(get(r, 'destaque', 'featured'), false), isNew: bool(get(r, 'novo', 'new'), false), active: bool(get(r, 'ativo', 'publicado', 'visivel', 'active'), true),
+        sales: 0, popularity: Number(get(r, 'popularidade')) || (n - i), createdAt: dateOf(get(r, 'data', 'created')), art: art(slug), images, buyUrl, downloadUrl
+      });
+    });
+
+    const services = [];
+    (tabs.servicos || []).forEach((r, i) => {
+      const name = get(r, 'nome', 'titulo', 'servico'); if (!name) return;
+      const price = parsePrice(get(r, 'preco', 'valor')); if (isNaN(price)) { warn(`Serviço "${name}": preço inválido. Ignorado.`); return; }
+      const slug = uniq(slugify(get(r, 'slug') || name), used.svc);
+      services.push({
+        id: slug, slug, typeId: matchType(get(r, 'tipo', 'categoria'), types), name, summary: get(r, 'resumo'), description: get(r, 'descricao'),
+        conditions: list(get(r, 'condicoes')).join('\n'), price, priceNote: price > 0 ? (get(r, 'texto_preco') || 'a partir de') : '',
+        seoTitle: get(r, 'seo_titulo', 'titulo_seo'), metaDescription: get(r, 'meta_descricao', 'descricao_seo'), imageAlt: get(r, 'alt') || name,
+        image: imageUrl(get(r, 'imagem', 'capa')), keywords: list(get(r, 'palavras_chave', 'keywords'), true), published: bool(get(r, 'publicado', 'ativo'), true),
+        order: Number(get(r, 'ordem')) || i + 1, art: art(slug)
+      });
+    });
+
+    return { db: { version: 2, source: 'sheet', settings, serviceTypes: types, categories: cats, collections, products, services }, warnings };
+  }
+
+  /* ---------- carregamento pela web (navegador ou Node 18+) ---------- */
+  async function fetchText(url) {
+    const r = await fetch(url, { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status + ' em ' + url);
+    return r.text();
+  }
+  const configured = cfg => !!(cfg && cfg.produtos);
+  async function load(cfg) {
+    const tabs = {};
+    await Promise.all(['produtos', 'colecoes', 'servicos', 'config'].filter(k => cfg[k]).map(async k => { tabs[k] = parseCsv(await fetchText(cfg[k])); }));
+    return build(tabs);
+  }
+  const hash = db => { const s = JSON.stringify([db.settings, db.collections, db.products, db.services]); return String(hashStr(s)); };
+
+  F.sheet = { parseCsv, parsePrice, driveId, driveDownload, driveThumb, matchCategory, build, load, configured, hash };
+})();
+
+</script>
+<script>
+/* Camada de dados (repositório) da FEITO DA MARCA.
+ *
+ * Fonte do catálogo (nesta ordem): window.FDM_CATALOG (gerado a partir da planilha pelo build),
+ * dados de demonstração (js/data.js) e, em seguida, a planilha publicada (js/sheet.js) quando configurada.
+ * O catálogo NÃO é gravado no navegador: quem edita é a planilha. Só favoritos ficam no localStorage.
+ *
+ * makeRepo(getDb) -> consultas somente leitura (usadas também pelo gerador estático e, no futuro,
+ *                    pelas Edge Functions). O resto do arquivo adiciona escrita, favoritos e sacola.
+ */
+(function () {
+  const F = (window.FDM = window.FDM || {});
+  const slugify = s => F.seo.slugify(s);
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const byOrder = (a, b) => (a.order || 0) - (b.order || 0);
+  const NONE_CAT = { id: '', slug: '', name: 'Sem categoria', shortName: '', description: '' };
+
+  /* ================= Consultas (puras) ================= */
+  function makeRepo(getDb) {
+    const db = () => getDb();
+    const find = (list, key) => list.find(x => x.id === key || x.slug === key);
+    const R = {
+      settings: () => db().settings,
+      serviceTypes: () => db().serviceTypes.slice(),
+      serviceType: id => db().serviceTypes.find(t => t.id === id) || { id: '', name: 'Serviço' },
+      categories: () => db().categories.slice().sort(byOrder),
+      category: key => find(db().categories, key) || NONE_CAT,
+      collections(o) {
+        o = o || {};
+        return db().collections.filter(c => (o.all || c.published) && (!o.categoryId || c.categoryId === o.categoryId)).sort(byOrder);
+      },
+      collection(key, o) { const c = find(db().collections, key); return c && ((o && o.all) || c.published) ? c : null; },
+      collectionOf(p) { return p.collectionId ? R.collection(p.collectionId) : null; },   // só se publicada
+      products(o) {
+        o = o || {};
+        return db().products.filter(p => (o.all || p.active !== false) && (!o.categoryId || p.categoryId === o.categoryId) && (!o.collectionId || p.collectionId === o.collectionId));
+      },
+      product: key => find(db().products, key) || null,
+      services(o) { return db().services.filter(s => (o && o.all) || s.published).sort(byOrder); },
+      service(key, o) { const s = find(db().services, key); return s && ((o && o.all) || s.published) ? s : null; }
+    };
+    return R;
+  }
+  F.makeRepo = makeRepo;
+
+  /* ================= Persistência (PROTÓTIPO: localStorage) ================= */
+  const FAVK = 'fdm.favs.v1', CARTK = 'fdm.cart.v1';
+  function read(k, def) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
+  function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function emit(type) { window.dispatchEvent(new CustomEvent('fdm:change', { detail: { type } })); }
+  const valid = d => d && d.version === 2 && ['categories', 'collections', 'products', 'services', 'serviceTypes'].every(k => Array.isArray(d[k])) && d.settings;
+
+  let db = valid(window.FDM_CATALOG) ? clone(window.FDM_CATALOG) : clone(F.seed);
+  let favs = read(FAVK, []), cart = read(CARTK, []);
+  const persist = () => true;   // catálogo vem da planilha: nada é gravado no navegador
+
+  function uniq(base, list, field, selfId) {
+    let v = base, n = 2;
+    while (list.some(x => x[field] === v && x.id !== selfId)) v = base + '-' + n++;
+    return v;
+  }
+  function saveIn(list, item) {
+    const i = list.findIndex(x => x.id === item.id);
+    if (i >= 0) list[i] = item; else list.push(item);
+  }
+  const nextOrder = list => list.reduce((m, x) => Math.max(m, x.order || 0), 0) + 1;
+
+  const S = Object.assign(makeRepo(() => db), {
+    snapshot() { return clone(db); },
+    setData(d) { if (!valid(d)) return false; db = clone(d); emit('catalog'); return true; },
+
+    /* ----- Produtos ----- */
+    saveProduct(p) {
+      p = clone(p);
+      const isNew = !p.id;
+      if (isNew) p.id = uniq(slugify(p.name), db.products, 'id');
+      p.slug = uniq(slugify(p.slug || p.name), db.products, 'slug', p.id);
+      if (isNew) db.products.unshift(p); else saveIn(db.products, p);
+      const ok = persist(); emit('catalog'); return ok ? p : null;
+    },
+    deleteProduct(id) {
+      db.products = db.products.filter(p => p.id !== id);
+      favs = favs.filter(x => x !== id); cart = cart.filter(x => x !== id);
+      write(FAVK, favs); write(CARTK, cart);
+      const ok = persist(); emit('catalog'); return ok;
+    },
+
+    /* ----- Categorias: as 4 são fixas (editar textos, SEO e capa; sem criar/excluir) ----- */
+    saveCategory(c) {
+      if (!db.categories.some(x => x.id === c.id)) return null;
+      c = clone(c); c.slug = uniq(slugify(c.slug || c.name), db.categories, 'slug', c.id);
+      saveIn(db.categories, c);
+      const ok = persist(); emit('catalog'); return ok ? c : null;
+    },
+
+    /* ----- Coleções ----- */
+    saveCollection(c) {
+      c = clone(c);
+      const isNew = !c.id;
+      if (isNew) { c.id = uniq(slugify(c.name), db.collections, 'id'); c.order = nextOrder(db.collections.filter(x => x.categoryId === c.categoryId)); }
+      c.slug = uniq(slugify(c.slug || c.name), db.collections, 'slug', c.id);
+      saveIn(db.collections, c);
+      const ok = persist(); emit('catalog'); return ok ? c : null;
+    },
+    deleteCollection(id) {
+      db.products.forEach(p => { if (p.collectionId === id) p.collectionId = ''; });   // produto continua na categoria
+      db.collections = db.collections.filter(c => c.id !== id);
+      const ok = persist(); emit('catalog'); return ok;
+    },
+    moveCollection(id, dir) {   // dir: -1 sobe, +1 desce, dentro da mesma categoria
+      const c = db.collections.find(x => x.id === id); if (!c) return false;
+      const sib = db.collections.filter(x => x.categoryId === c.categoryId).sort(byOrder);
+      const i = sib.findIndex(x => x.id === id), j = i + dir;
+      if (j < 0 || j >= sib.length) return false;
+      sib.splice(j, 0, sib.splice(i, 1)[0]);
+      sib.forEach((x, k) => { x.order = k + 1; });
+      const ok = persist(); emit('catalog'); return ok;
+    },
+
+    /* ----- Serviços ----- */
+    saveService(s) {
+      s = clone(s);
+      const isNew = !s.id;
+      if (isNew) { s.id = uniq(slugify(s.name), db.services, 'id'); s.order = nextOrder(db.services); }
+      s.slug = uniq(slugify(s.slug || s.name), db.services, 'slug', s.id);
+      saveIn(db.services, s);
+      const ok = persist(); emit('catalog'); return ok ? s : null;
+    },
+    deleteService(id) { db.services = db.services.filter(s => s.id !== id); const ok = persist(); emit('catalog'); return ok; },
+    moveService(id, dir) {
+      const sib = db.services.slice().sort(byOrder), i = sib.findIndex(x => x.id === id), j = i + dir;
+      if (i < 0 || j < 0 || j >= sib.length) return false;
+      sib.splice(j, 0, sib.splice(i, 1)[0]); sib.forEach((x, k) => { x.order = k + 1; });
+      const ok = persist(); emit('catalog'); return ok;
+    },
+
+    /* ----- Configurações (WhatsApp) ----- */
+    saveSettings(s) { db.settings = Object.assign({}, db.settings, s); const ok = persist(); emit('catalog'); return ok; },
+
+    /* ----- Importar / restaurar ----- */
+    importAll(data) { if (!valid(data)) return false; db = clone(data); const ok = persist(); emit('catalog'); return ok; },
+    resetDemo() { db = clone(F.seed); persist(); emit('catalog'); },
+
+    /* ----- Favoritos (por id de produto) ----- */
+    favs() { return favs.slice(); },
+    isFav(id) { return favs.includes(id); },
+    toggleFav(id) { favs = favs.includes(id) ? favs.filter(x => x !== id) : favs.concat(id); write(FAVK, favs); emit('favs'); return favs.includes(id); },
+
+    /* ----- Sacola (produto digital: 1 unidade por item) ----- */
+    cartIds() { return cart.slice(); },
+    cartItems() { return cart.map(id => S.product(id)).filter(p => p && p.active !== false); },
+    inCart(id) { return cart.includes(id); },
+    addToCart(id) { if (cart.includes(id)) return false; cart.push(id); write(CARTK, cart); emit('cart'); return true; },
+    removeFromCart(id) { cart = cart.filter(x => x !== id); write(CARTK, cart); emit('cart'); },
+    clearCart() { cart = []; write(CARTK, cart); emit('cart'); }
+  });
+
+  window.addEventListener('storage', e => {
+    if (e.key === FAVK) { favs = read(FAVK, []); emit('favs'); }
+    if (e.key === CARTK) { cart = read(CARTK, []); emit('cart'); }
+  });
+
+  F.store = S;
+})();
+
+</script>
+<script>
+/* Templates HTML PUROS da loja (sem DOM). Usados em dois lugares com o mesmo código:
+ *   1) no navegador (js/app.js)  — protótipo navegável com rotas por hash;
+ *   2) no Node (tools/build-static.js) — pré-renderização: páginas reais com conteúdo no HTML,
+ *      canonical, JSON-LD, sitemap.xml e robots.txt, para o Google ler sem executar JavaScript.
+ * Cada view devolve { html, meta } onde meta = { title, description, canonical, robots, ld[], ogImage }.
+ */
+(function () {
+  const F = (window.FDM = window.FDM || {});
+  const seo = () => F.seo;
+
+  /* ---------- helpers ---------- */
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const brl = n => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(n);
+  const pad = n => String(n).padStart(2, '0');
+  const onSale = p => p.salePrice > 0 && p.salePrice < p.price;
+  const eff = p => (onSale(p) ? p.salePrice : p.price);
+  const isFree = p => eff(p) === 0;
+  const pct = p => Math.round((1 - p.salePrice / p.price) * 100);
+  const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+  const PLACEHOLDER_WA = '5500000000000';
+
+  const SORTS = {
+    novidades: (a, b) => String(b.createdAt).localeCompare(String(a.createdAt)),
+    popular: (a, b) => b.popularity - a.popularity,
+    menor: (a, b) => eff(a) - eff(b),
+    maior: (a, b) => eff(b) - eff(a)
+  };
+  function applyFilters(repo, st) {
+    const q = (st.q || '').trim().toLowerCase();
+    const min = st.min !== '' && st.min != null ? Number(st.min) : null, max = st.max !== '' && st.max != null ? Number(st.max) : null;
+    return repo.products().filter(p => {
+      if (q) {
+        const c = repo.collectionOf(p);
+        const hay = (p.name + ' ' + repo.category(p.categoryId).name + ' ' + (c ? c.name : '') + ' ' + (p.keywords || []).join(' ')).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      if (st.cat && p.categoryId !== st.cat) return false;
+      if (st.col && p.collectionId !== st.col) return false;
+      if (st.free && !isFree(p)) return false;
+      if (st.sale && !onSale(p)) return false;
+      if (st.isNew && !p.isNew) return false;
+      if (min != null && !isNaN(min) && eff(p) < min) return false;
+      if (max != null && !isNaN(max) && eff(p) > max) return false;
+      return true;
+    }).sort(SORTS[st.sort] || SORTS.novidades);
+  }
+  const waLink = (settings, text) => 'https://wa.me/' + String((settings && settings.whatsapp) || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(text);
+
+  const heart = '<svg width="20" height="20" viewBox="0 0 24 24" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-11A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5c0 6.1-8 11-8 11z"/></svg>';
+
+  /* ctx = { repo, L (links), isFav(id), img(p,i), tile(obj), abs(path) } */
+  F.createRenderer = function (ctx) {
+    const { repo, L } = ctx;
+    const isFav = ctx.isFav || (() => false);
+    const A = path => seo().abs(path);
+    const P = seo().paths;
+    const studio = Object.assign({ home: 'index.html', about: 'sobre.html' }, ctx.studio || {});
+
+    /* ----- blocos reutilizáveis ----- */
+    function priceHtml(p, lg) {
+      const c = 'price' + (lg ? ' price--lg' : '');
+      if (isFree(p)) return `<div class="${c}"><span class="price__now">Grátis</span></div>`;
+      if (onSale(p)) return `<div class="${c}"><span class="price__now">${brl(p.salePrice)}</span><s>${brl(p.price)}</s></div>`;
+      return `<div class="${c}"><span class="price__now">${brl(p.price)}</span></div>`;
+    }
+    function tagList(p) {
+      const t = [];
+      if (isFree(p)) t.push('<span class="tag tag--free">Grátis</span>');
+      if (p.isNew) t.push('<span class="tag tag--new">Novo</span>');
+      if (p.isFeatured) t.push('<span class="tag">Destaque</span>');
+      if (onSale(p)) t.push(`<span class="tag tag--sale">-${pct(p)}%</span>`);
+      return t.join('');
+    }
+    const tagsHtml = p => { const t = tagList(p); return t ? `<div class="tags">${t}</div>` : ''; };
+    function favBtn(p) {
+      const on = isFav(p.id);
+      return `<button class="fav" type="button" data-fav="${esc(p.id)}" aria-pressed="${on}" aria-label="${on ? 'Remover dos favoritos' : 'Favoritar'}: ${esc(p.name)}">${heart}</button>`;
+    }
+    function card(p) {
+      const href = L.product(p);
+      return `<article class="card">
+      <div class="card__media">
+        <a href="${href}" tabindex="-1" aria-hidden="true"><img src="${ctx.img(p, 0)}" alt="${esc(p.imageAlt || p.name)}" loading="lazy" width="600" height="750"></a>
+        ${tagsHtml(p)}${favBtn(p)}
+      </div>
+      <div class="card__body">
+        <p class="card__cat">${esc(repo.category(p.categoryId).name)}</p>
+        <h3 class="card__title"><a href="${href}">${esc(p.name)}</a></h3>
+        <div class="card__foot">${priceHtml(p)}<a class="btn btn--ghost btn--sm" href="${href}" aria-label="Ver produto: ${esc(p.name)}">Ver produto</a></div>
+      </div></article>`;
+    }
+    const grid = (list, cls) => `<div class="grid${cls ? ' ' + cls : ''}">${list.map(card).join('')}</div>`;
+    const rail = (list, fn) => `<div class="rail" tabindex="0" aria-label="Lista, role para o lado">${list.map(fn || card).join('')}</div>`;
+    const secHead = (title, count, link) => `<div class="sec-head"><h2>${title}${count != null ? `<sup>(${pad(count)})</sup>` : ''}</h2>${link ? `<a class="link-more" href="${link[0]}">${link[1]} →</a>` : ''}</div>`;
+    const section = (title, count, link, inner) => `<section class="section wrap">${secHead(title, count, link)}${inner}</section>`;
+    const crumbs = items => `<nav class="crumbs" aria-label="Você está em">${items.map((it, i) => (it.href ? `<a href="${it.href}">${esc(it.name)}</a>` : `<span aria-current="page">${esc(it.name)}</span>`)).join(' / ')}</nav>`;
+    const ldCrumbs = items => seo().ld.breadcrumb(items.map(it => ({ name: it.name, path: it.path })));
+    const nProd = (key, val) => repo.products(key === 'cat' ? { categoryId: val } : { collectionId: val }).length;
+
+    function colTile(c) {
+      const n = nProd('col', c.id), cat = repo.category(c.categoryId);
+      return `<a class="cat-card" href="${L.collection(c)}"><div class="cat-card__art"><img src="${ctx.tile(c)}" alt="${esc(c.name)}" loading="lazy" width="380" height="475"></div><strong>${esc(c.name)}</strong><span>${esc(cat.name)} · ${plural(n, 'produto', 'produtos')}</span></a>`;
+    }
+    function svcCard(s) {
+      const href = L.service(s), t = repo.serviceType(s.typeId);
+      const price = s.price > 0 ? `<div class="price"><span class="price__note">${esc(s.priceNote || '')}</span><span class="price__now">${brl(s.price)}</span></div>` : '<div class="price"><span class="price__now price__now--soft">Sob consulta</span></div>';
+      return `<article class="card card--svc"><div class="card__media"><a href="${href}" tabindex="-1" aria-hidden="true"><img src="${ctx.tile(s, 0)}" alt="${esc(s.imageAlt || s.name)}" loading="lazy" width="600" height="750"></a></div>
+      <div class="card__body"><p class="card__cat">${esc(t.name)}</p><h3 class="card__title"><a href="${href}">${esc(s.name)}</a></h3><p class="card__by">${esc(s.summary)}</p>
+      <div class="card__foot">${price}<a class="btn btn--ghost btn--sm" href="${href}" aria-label="Ver serviço: ${esc(s.name)}">Ver serviço</a></div></div></article>`;
+    }
+    const waCta = (text, label, cls) => `<a class="btn ${cls || 'btn--lime'}" href="${waLink(repo.settings(), text)}" target="_blank" rel="noopener noreferrer" data-wa>${label || 'Pedir orçamento no WhatsApp'}</a>`;
+    const waNote = () => (String(repo.settings().whatsapp).replace(/\D/g, '') === PLACEHOLDER_WA ? '<p class="note">Número de WhatsApp de demonstração. Configure o número real no painel administrativo.</p>' : '');
+
+    const base = (o) => Object.assign({ robots: 'index,follow', ld: [] }, o);
+
+    /* ================= HOME ================= */
+    function home() {
+      const all = repo.products();
+      const featured = all.filter(p => p.isFeatured).sort(SORTS.novidades);
+      const best = all.slice().sort((a, b) => b.popularity - a.popularity).slice(0, 8);
+      const fresh = all.slice().sort(SORTS.novidades).slice(0, 10);
+      const cats = repo.categories(), cols = repo.collections(), svcTypes = repo.serviceTypes();
+      // capas do hero: uma de cada categoria, para variar as composições
+      const show = []; cats.forEach(c => { const p = featured.find(x => x.categoryId === c.id) || all.find(x => x.categoryId === c.id); if (p && show.length < 3) show.push(p); });
+      const freeN = all.filter(isFree).length, sales = all.filter(onSale), maxOff = sales.reduce((m, p) => Math.max(m, pct(p)), 0);
+      const cov = (p, cls) => p ? `<a class="cover ${cls}" href="${L.product(p)}" aria-label="${esc(p.name)}, ${isFree(p) ? 'grátis' : brl(eff(p))}"><img src="${ctx.img(p, 0)}" alt="${esc(p.imageAlt || p.name)}" width="600" height="750"><span class="cover__price">${isFree(p) ? 'Grátis' : brl(eff(p))}</span></a>` : '';
+      const panel = (c, i) => {
+        const n = nProd('cat', c.id), cc = repo.collections({ categoryId: c.id });
+        return `<article class="catpanel"><a class="catpanel__art" href="${L.category(c)}" tabindex="-1" aria-hidden="true"><img src="${ctx.tile(c)}" alt="" loading="lazy" width="380" height="475"></a>
+        <div class="catpanel__body"><span class="catpanel__n">${pad(i + 1)}</span><h3><a href="${L.category(c)}">${esc(c.name)}</a></h3><p>${esc(c.description)}</p>
+        ${cc.length ? `<ul class="catpanel__cols">${cc.map(x => `<li><a href="${L.collection(x)}">${esc(x.name)}</a></li>`).join('')}</ul>` : ''}
+        <a class="link-more" href="${L.category(c)}">Ver ${plural(n, 'produto', 'produtos')} →</a></div></article>`;
+      };
+      const html = `
+    <section class="hero" aria-labelledby="h1">
+      <div class="hero__in">
+        <div class="hero__copy">
+          <p class="eyebrow">Recursos digitais e serviços de design</p>
+          <h1 id="h1">Ideias boas<br>merecem virar<br><span class="mark">marca.</span></h1>
+          <p class="hero__lede">Matrizes de bordado, arquivos vetoriais, estampas e diagramação para criar, transformar e tirar projetos do papel.</p>
+          <form class="search" id="heroSearch" role="search" action="${L.shop()}" autocomplete="off">
+            <label class="sr" for="heroq">Buscar produtos</label>
+            <input id="heroq" name="q" type="search" placeholder="O que você quer criar hoje?" enterkeyhint="search">
+            <button type="submit" aria-label="Buscar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+          </form>
+          <div class="hero__cta"><a class="btn btn--lime btn--lg" href="${L.shop()}">Explorar loja</a><a class="btn btn--ghost" href="${L.services()}">Serviços</a><a class="btn btn--ghost" href="${L.shop('free=1')}">Grátis</a></div>
+        </div>
+        <div class="collage" aria-label="Produtos em destaque">
+          <svg class="collage__shape collage__blob" viewBox="0 0 400 400" aria-hidden="true"><path fill="currentColor" d="M71 108C108 28 224 4 303 52c86 52 108 150 66 230-40 77-141 118-221 86C62 334 14 278 28 200c5-35 24-68 43-92Z"/></svg>
+          <span class="collage__shape collage__dot" aria-hidden="true"></span>
+          <span class="collage__shape collage__half" aria-hidden="true"></span>
+          ${cov(show[0], 'cover--a')}${cov(show[1], 'cover--b')}${cov(show[2], 'cover--c')}
+        </div>
+      </div>
+    </section>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>MATRIZES → VETORES → ESTAMPAS → DIAGRAMAÇÃO → MATRIZES → VETORES → ESTAMPAS → DIAGRAMAÇÃO →</span><span>MATRIZES → VETORES → ESTAMPAS → DIAGRAMAÇÃO → MATRIZES → VETORES → ESTAMPAS → DIAGRAMAÇÃO →</span></div></div>
+    <div class="chipbar"><nav class="chips" aria-label="Categorias">${cats.map(c => `<a class="chip" href="${L.category(c)}">${esc(c.name)}</a>`).join('')}<a class="chip chip--svc" href="${L.services()}">Serviços de design</a></nav></div>
+    <section class="section wrap">${secHead('Categorias', cats.length, [L.categories(), 'Ver coleções'])}<div class="catpanels">${cats.map(panel).join('')}</div></section>
+    ${featured.length ? section('Em destaque', Math.min(featured.length, 5), [L.shop(), 'Ver tudo'], grid(featured.slice(0, 5), 'grid--feature')) : ''}
+    ${cols.length ? `<section class="section wrap">${secHead('Coleções', cols.length, [L.categories(), 'Ver todas'])}${rail(cols, colTile)}</section>` : ''}
+    ${best.length ? section('Populares', null, [L.shop('sort=popular'), 'Ver mais'], grid(best, 'grid--rank')) : `<section class="section wrap"><div class="empty"><h2>Novos arquivos em breve</h2><p>A vitrine está sendo preparada. Enquanto isso, conheça os serviços de design.</p><a class="btn btn--lime" href="${L.services()}">Ver serviços</a></div></section>`}
+    <section class="wrap duo" aria-label="Atalhos">
+      <a class="duo__a" href="${L.shop('free=1')}"><span class="eyebrow">Sem custo</span><strong>Grátis</strong><span>${plural(freeN, 'produto', 'produtos')} para baixar agora</span></a>
+      ${sales.length ? `<a class="duo__b" href="${L.shop('sale=1')}"><span class="eyebrow">Ofertas</span><strong>Em promoção</strong><span>${sales.length} produtos, até -${maxOff}%</span></a>` : `<a class="duo__b" href="${L.services()}"><span class="eyebrow">Sob medida</span><strong>Serviços</strong><span>Peça um orçamento pelo WhatsApp</span></a>`}
+    </section>
+    ${fresh.length > 1 ? `<section class="section wrap">${secHead('Recém-adicionados', null, [L.shop('new=1&sort=novidades'), 'Ver novidades'])}${rail(fresh)}</section>` : ''}
+    <section class="section wrap about-teaser" aria-labelledby="aboutT"><div class="about-teaser__in">
+      <div><p class="eyebrow">Junior MS / Designer</p><h2 id="aboutT">Desenho marcas com fundamento e personalidade.</h2>
+      <p class="about-teaser__vals"><span>Entender</span><span>Definir</span><span>Desenhar</span><span>Aplicar</span></p></div>
+      <div><p>Antes de ganhar forma, o projeto precisa ser compreendido. Cada matriz, vetor e estampa da loja nasce desse método.</p>
+      <p><a class="btn btn--lime" href="${studio.about}">Sobre mim →</a> <a class="btn btn--ghost" href="${studio.home}">Conhecer o estúdio</a></p></div></div></section>
+    <section class="section"><div class="svc-band on-dark"><div class="wrap svc-band__in">
+      <div><p class="eyebrow">Serviços de design</p><h2>Não achou o que precisa? A gente faz.</h2><p>Vetorização, matrizes de bordado sob medida, conversão de arquivos, diagramação e preparação de artes para impressão.</p>
+      <div class="hero__cta">${waCta('Olá! Gostaria de um orçamento de serviço de design.', 'Pedir orçamento no WhatsApp')}<a class="btn btn--ghost-dark" href="${L.services()}">Ver serviços</a></div>${waNote()}</div>
+      <ul class="svc-types">${svcTypes.map(t => `<li><a href="${L.services()}">${esc(t.name)}</a></li>`).join('')}</ul>
+    </div></div></section>`;
+      return {
+        kind: 'home', html,
+        meta: base({
+          title: 'FEITO DA MARCA — Matrizes de bordado, vetores, estampas e diagramação',
+          description: 'Loja de recursos digitais e serviços de design: matrizes de bordado, arquivos vetoriais, estampas e diagramação. Download imediato e orçamento pelo WhatsApp.',
+          canonical: A(P.home()), ld: [seo().ld.website(), seo().ld.organization()]
+        })
+      };
+    }
+
+    /* ================= CATEGORIAS (hub) ================= */
+    function categories() {
+      const blocks = repo.categories().map(c => {
+        const cc = repo.collections({ categoryId: c.id }), n = nProd('cat', c.id);
+        return `<section class="section wrap"><div class="sec-head"><h2><a href="${L.category(c)}">${esc(c.name)}</a><sup>(${pad(n)})</sup></h2><a class="link-more" href="${L.category(c)}">Ver produtos →</a></div>
+        <p class="lead">${esc(c.description)}</p>${cc.length ? `<div class="cat-grid">${cc.map(colTile).join('')}</div>` : '<p class="muted">Em breve novas coleções.</p>'}</section>`;
+      }).join('');
+      return {
+        kind: 'categories', html: `<div class="wrap"><div class="page-head"><h1>Categorias</h1><p>Quatro categorias, várias coleções. Escolha por onde começar.</p></div></div>${blocks}`,
+        meta: base({ title: 'Categorias e coleções', description: 'Navegue pelas categorias e coleções: matrizes de bordado, arquivos vetoriais, estampas e diagramação.', canonical: A(P.categories()),
+          ld: [ldCrumbs([{ name: 'Início', path: P.home() }, { name: 'Categorias', path: P.categories() }])] })
+      };
+    }
+
+    /* ================= CATEGORIA ================= */
+    function category(key) {
+      const c = repo.categories().find(x => x.id === key || x.slug === key);
+      if (!c) return notFound();
+      const list = repo.products({ categoryId: c.id }).sort(SORTS.novidades), cc = repo.collections({ categoryId: c.id });
+      const bc = [{ name: 'Início', href: L.home(), path: P.home() }, { name: 'Categorias', href: L.categories(), path: P.categories() }, { name: c.name, path: P.category(c) }];
+      const html = `<div class="wrap">${crumbs(bc)}
+        <header class="page-head"><h1>${esc(c.name)}<sup>(${pad(list.length)})</sup></h1><p class="lead">${esc(c.description)}</p></header>
+        ${cc.length ? `<section class="block"><div class="sec-head"><h2>Coleções</h2></div><div class="cat-grid">${cc.map(colTile).join('')}</div></section>` : ''}
+        <section class="block"><div class="sec-head"><h2>Todos os produtos</h2><a class="link-more" href="${L.shop('cat=' + encodeURIComponent(c.id))}">Filtrar na loja →</a></div>
+        ${list.length ? grid(list) : '<div class="empty"><h2>Em breve</h2><p>Novos produtos chegando nesta categoria.</p></div>'}</section></div>`;
+      return {
+        kind: 'category', html,
+        meta: base({ title: c.seoTitle || c.name, description: c.seoDescription || c.description, canonical: A(P.category(c)),
+          ld: [seo().ld.itemList(c.name, c.description, P.category(c), list.map(p => ({ name: p.name, path: P.product(p) }))), ldCrumbs(bc)] })
+      };
+    }
+
+    /* ================= COLEÇÃO ================= */
+    function collection(key) {
+      const c = repo.collection(key);
+      if (!c) return notFound();
+      const cat = repo.category(c.categoryId), list = repo.products({ collectionId: c.id }).sort(SORTS.novidades);
+      const bc = [{ name: 'Início', href: L.home(), path: P.home() }, { name: cat.name, href: L.category(cat), path: P.category(cat) }, { name: c.name, path: P.collection(c) }];
+      const html = `<div class="wrap">${crumbs(bc)}
+        <header class="page-head page-head--split"><div><h1>${esc(c.name)}<sup>(${pad(list.length)})</sup></h1><p class="lead">${esc(c.description)}</p><p><a class="link-more" href="${L.category(cat)}">Categoria: ${esc(cat.name)} →</a></p></div>
+        <div class="page-head__art"><img src="${ctx.tile(c)}" alt="${esc(c.name)}" width="380" height="475"></div></header>
+        <section class="block">${list.length ? grid(list) : '<div class="empty"><h2>Em breve</h2><p>Novos produtos chegando nesta coleção.</p></div>'}</section></div>`;
+      return {
+        kind: 'collection', html,
+        meta: base({ title: c.seoTitle || c.name, description: c.seoDescription || c.description, canonical: A(P.collection(c)),
+          ld: [seo().ld.itemList(c.name, c.description, P.collection(c), list.map(p => ({ name: p.name, path: P.product(p) }))), ldCrumbs(bc)] })
+      };
+    }
+
+    /* Botão de compra: gratuito -> link de download (Drive); pago -> checkout externo (Kiwify); sem link -> "Em breve" */
+    function buyBlock(p) {
+      const ext = 'target="_blank" rel="noopener noreferrer"';
+      if (isFree(p) && p.downloadUrl) return `<a class="btn btn--lime btn--block" href="${esc(p.downloadUrl)}" ${ext} data-download="${esc(p.id)}">Baixar grátis</a><p class="buy__note">Download gratuito.${p.license ? ' Confira a licença de uso abaixo.' : ''}</p>`;
+      if (!isFree(p) && p.buyUrl) return `<a class="btn btn--lime btn--block" href="${esc(p.buyUrl)}" ${ext} data-buy="${esc(p.id)}">Comprar agora</a><p class="buy__note">Você será levado ao checkout da Kiwify para concluir o pagamento. A entrega do arquivo é feita após a confirmação.</p>`;
+      return `<span class="btn btn--block is-disabled" aria-disabled="true">Em breve</span><p class="buy__note">Este produto ainda não está disponível. <a href="${waLink(repo.settings(), 'Olá! Quero ser avisado quando "' + p.name + '" estiver disponível.')}" ${ext}>Avisar pelo WhatsApp</a></p>`;
+    }
+
+    /* ================= PRODUTO ================= */
+    function product(key) {
+      const p = repo.product(key);
+      if (!p || p.active === false) return notFound();
+      const cat = repo.category(p.categoryId), col = repo.collectionOf(p), n = F.imgCount(p);
+      const li = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('');
+      const pills = a => (a || []).map(x => `<span class="pill">${esc(x)}</span>`).join('');
+      const related = repo.products().filter(x => x.id !== p.id).sort((a, b) =>
+        ((b.collectionId && b.collectionId === p.collectionId) - (a.collectionId && a.collectionId === p.collectionId)) || ((b.categoryId === p.categoryId) - (a.categoryId === p.categoryId)) || b.popularity - a.popularity).slice(0, 4);
+      const bc = [{ name: 'Início', href: L.home(), path: P.home() }, { name: cat.name, href: L.category(cat), path: P.category(cat) }]
+        .concat(col ? [{ name: col.name, href: L.collection(col), path: P.collection(col) }] : []).concat([{ name: p.name, path: P.product(p) }]);
+      const alt = p.imageAlt || p.name;
+      const imgUrls = []; for (let i = 0; i < n; i++) { const u = ctx.imgUrl ? ctx.imgUrl(p, i) : ''; if (u) imgUrls.push(u); }
+      const html = `<div class="wrap">${crumbs(bc)}
+      <div class="pdp">
+        <div class="gallery">
+          <div class="gallery__main"><img id="gMain" src="${ctx.img(p, 0)}" alt="${esc(alt)}" width="600" height="750"></div>
+          <div class="gallery__thumbs" role="group" aria-label="Galeria">
+            ${Array.from({ length: n }, (_, i) => `<button class="thumb" type="button" data-img="${i}" data-src="${esc(ctx.img(p, i))}" aria-label="Ver imagem ${i + 1}" aria-current="${i === 0}"><img src="${ctx.img(p, i)}" alt="" loading="lazy"></button>`).join('')}
+          </div>
+        </div>
+        <div class="pdp__info">
+          <div class="pdp__tags">${tagList(p)}</div>
+          <h1>${esc(p.name)}</h1>
+          <div class="pdp__meta"><a class="pill" href="${L.category(cat)}">${esc(cat.name)}</a>${col ? `<a class="pill pill--col" href="${L.collection(col)}">Coleção: ${esc(col.name)}</a>` : ''}</div>
+          <div class="buy">
+            ${priceHtml(p, true)}
+            ${buyBlock(p)}
+            <button class="btn btn--ghost btn--block" type="button" data-fav="${esc(p.id)}" aria-pressed="${isFav(p.id)}" data-fav-text>${isFav(p.id) ? '♥ Nos favoritos' : '♡ Favoritar'}</button>
+          </div>
+          ${p.description ? `<div class="spec"><h2>Descrição</h2><p>${esc(p.description)}</p></div>` : ''}
+          ${(p.formats || []).length ? `<div class="spec"><h2>Formatos disponíveis</h2><div class="pills">${pills(p.formats)}</div></div>` : ''}
+          ${(p.software || []).length ? `<div class="spec"><h2>Programas compatíveis</h2><div class="pills">${pills(p.software)}</div></div>` : ''}
+          ${(p.includes || []).length ? `<div class="spec"><h2>O que está incluído no download</h2><ul>${li(p.includes)}</ul></div>` : ''}
+          ${p.license ? `<div class="spec"><h2>Licença de uso</h2><p>${esc(p.license)}</p></div>` : ''}
+        </div>
+      </div>
+      ${related.length ? section('Produtos relacionados', null, [col ? L.collection(col) : L.category(cat), col ? 'Ver coleção' : 'Ver categoria'], grid(related)) : ''}</div>`;
+      return {
+        kind: 'product', html,
+        meta: base({ title: p.seoTitle || p.name, description: p.metaDescription || seo().trunc(p.description, 158), canonical: A(P.product(p)), ogImage: imgUrls[0] || '',
+          ld: [seo().ld.product(p, cat, imgUrls), ldCrumbs(bc)] })
+      };
+    }
+
+    /* ================= LOJA (catálogo com filtros) ================= */
+    function shopFilters(st) {
+      const cols = repo.collections(st.cat ? { categoryId: st.cat } : {});
+      return `<h2>Categoria</h2>
+          <label class="opt"><input type="radio" name="cat" value="" ${!st.cat ? 'checked' : ''}> Todas</label>
+          ${repo.categories().map(c => `<label class="opt"><input type="radio" name="cat" value="${esc(c.id)}" ${st.cat === c.id ? 'checked' : ''}> ${esc(c.name)}</label>`).join('')}
+          <div id="colFilter">${shopCols(st, cols)}</div>
+          <h2>Preço (R$)</h2>
+          <div class="range"><input type="number" min="0" inputmode="numeric" name="min" placeholder="Mín." aria-label="Preço mínimo" value="${esc(st.min)}"><input type="number" min="0" inputmode="numeric" name="max" placeholder="Máx." aria-label="Preço máximo" value="${esc(st.max)}"></div>
+          <h2>Ofertas</h2>
+          <label class="opt"><input type="checkbox" name="free" ${st.free ? 'checked' : ''}> Somente gratuitos</label>
+          <label class="opt"><input type="checkbox" name="sale" ${st.sale ? 'checked' : ''}> Em promoção</label>
+          <label class="opt"><input type="checkbox" name="isNew" ${st.isNew ? 'checked' : ''}> Novidades</label>
+          <p><button class="link-btn" type="button" id="clearFilters">Limpar filtros</button></p>`;
+    }
+    function shopCols(st, cols) {
+      cols = cols || repo.collections(st.cat ? { categoryId: st.cat } : {});
+      if (!cols.length) return '';
+      return `<h2>Coleção</h2><label class="opt"><input type="radio" name="col" value="" ${!st.col ? 'checked' : ''}> Todas</label>` +
+        cols.map(c => `<label class="opt"><input type="radio" name="col" value="${esc(c.id)}" ${st.col === c.id ? 'checked' : ''}> ${esc(c.name)}</label>`).join('');
+    }
+    function results(list) {
+      return `<div class="results__meta"><span>${plural(list.length, 'produto', 'produtos')}</span></div>` +
+        (list.length ? grid(list) : `<div class="empty"><h2>Nada encontrado</h2><p>Tente outra busca ou remova alguns filtros.</p><button class="btn" type="button" id="emptyClear">Limpar filtros</button></div>`);
+    }
+    function shop(st) {
+      st = Object.assign({ q: '', cat: '', col: '', sort: 'novidades', min: '', max: '', free: false, sale: false, isNew: false }, st);
+      const cat = st.cat ? repo.categories().find(c => c.id === st.cat) : null, col = st.col ? repo.collection(st.col) : null;
+      const title = st.isNew ? 'Novidades' : col ? col.name : cat ? cat.name : st.q ? `Busca: ${st.q}` : 'Loja';
+      const list = applyFilters(repo, st);
+      const html = `<div class="wrap">
+      <div class="page-head"><h1 id="shopTitle">${esc(title)}<sup id="shopCount">(${pad(list.length)})</sup></h1></div>
+      <div class="shop">
+        <div class="shop__bar">
+          <form class="search" id="shopSearch" role="search" action="${L.shop()}"><label class="sr" for="sq">Buscar por nome</label><input id="sq" type="search" value="${esc(st.q)}" placeholder="Buscar por nome…" enterkeyhint="search"><button type="submit" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
+          <button class="btn btn--ghost filters-btn" id="filtersBtn" type="button" aria-expanded="false" aria-controls="filters">Filtros</button>
+          <label class="sr" for="sortSel">Ordenar por</label>
+          <select id="sortSel">
+            ${[['novidades', 'Novidades'], ['popular', 'Mais populares'], ['menor', 'Menor preço'], ['maior', 'Maior preço']].map(o => `<option value="${o[0]}" ${st.sort === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}
+          </select>
+        </div>
+        <form class="filters" id="filters" aria-label="Filtros" onsubmit="return false">${shopFilters(st)}</form>
+        <div class="results" id="results" aria-live="polite">${results(list)}</div>
+      </div></div>`;
+      const canon = col ? A(P.collection(col)) : cat && !st.q && !st.free && !st.sale && !st.isNew ? A(P.category(cat)) : A(P.shop());
+      return { kind: 'shop', html, st, list,
+        meta: base({ title: title === 'Loja' ? 'Loja de recursos digitais' : title, description: 'Catálogo de matrizes de bordado, arquivos vetoriais, estampas e diagramação. Filtre por categoria, coleção, preço e promoções.', canonical: canon, robots: (st.q || st.free || st.sale || st.isNew || st.min || st.max) ? 'noindex,follow' : 'index,follow',
+          ld: [ldCrumbs([{ name: 'Início', path: P.home() }, { name: 'Loja', path: P.shop() }])] }) };
+    }
+
+    /* ================= SERVIÇOS ================= */
+    function services() {
+      const list = repo.services(), types = repo.serviceTypes();
+      const bc = [{ name: 'Início', href: L.home(), path: P.home() }, { name: 'Serviços de design', path: P.services() }];
+      const html = `<div class="wrap">${crumbs(bc)}
+      <header class="page-head"><h1>Serviços de design</h1><p class="lead">Vetorização, matrizes de bordado sob medida, conversão de arquivos, diagramação e preparação de artes para impressão. Você pede o orçamento, a gente responde com valor e prazo.</p></header>
+      <section class="block quote">
+        <div class="quote__intro"><h2>Peça um orçamento pelo WhatsApp</h2><p>Conte o que você precisa. Sem pagamento antecipado obrigatório: valor e prazo são combinados com você antes de começar.</p>
+        <ul class="svc-types svc-types--light">${types.map(t => `<li>${esc(t.name)}</li>`).join('')}</ul></div>
+        <form class="quote__form box" id="quoteForm" novalidate>
+          <div class="field"><label for="qType">Tipo de serviço</label><select id="qType" name="type">${types.map(t => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('')}</select></div>
+          <div class="field"><label for="qName">Seu nome</label><input id="qName" name="name" autocomplete="name" placeholder="Como podemos te chamar?"></div>
+          <div class="field"><label for="qMsg">Detalhes do pedido</label><textarea id="qMsg" name="msg" rows="4" placeholder="Descreva o que você precisa, formato desejado, prazo…"></textarea></div>
+          <div id="qErr" role="alert"></div>
+          <button class="btn btn--lime btn--block" type="submit">Enviar pelo WhatsApp</button>
+          ${waNote()}
+        </form>
+      </section>
+      <section class="block"><div class="sec-head"><h2>Serviços sob encomenda<sup>(${pad(list.length)})</sup></h2></div>
+      ${list.length ? `<div class="grid grid--svc">${list.map(svcCard).join('')}</div>` : '<div class="empty"><h2>Em breve</h2></div>'}</section></div>`;
+      return { kind: 'services', html,
+        meta: base({ title: 'Serviços de design sob encomenda', description: 'Vetorização, programação de matrizes de bordado, conversão de arquivos, diagramação e preparação de artes para impressão. Peça orçamento pelo WhatsApp.', canonical: A(P.services()),
+          ld: [seo().ld.itemList('Serviços de design', 'Serviços de design sob encomenda', P.services(), list.map(s => ({ name: s.name, path: P.service(s) }))), ldCrumbs(bc)] }) };
+    }
+
+    function service(key) {
+      const s = repo.service(key);
+      if (!s) return notFound();
+      const t = repo.serviceType(s.typeId), others = repo.services().filter(x => x.id !== s.id).slice(0, 3);
+      const bc = [{ name: 'Início', href: L.home(), path: P.home() }, { name: 'Serviços de design', href: L.services(), path: P.services() }, { name: s.name, path: P.service(s) }];
+      const price = s.price > 0 ? `<div class="price price--lg"><span class="price__note">${esc(s.priceNote || '')}</span><span class="price__now">${brl(s.price)}</span></div>` : '<div class="price price--lg"><span class="price__now price__now--soft">Sob consulta</span></div>';
+      const html = `<div class="wrap">${crumbs(bc)}
+      <div class="pdp">
+        <div class="gallery"><div class="gallery__main"><img src="${ctx.tile(s, 0)}" alt="${esc(s.imageAlt || s.name)}" width="600" height="750"></div></div>
+        <div class="pdp__info">
+          <h1>${esc(s.name)}</h1>
+          <div class="pdp__meta"><span class="pill">${esc(t.name)}</span></div>
+          <div class="buy">${price}
+            ${waCta('Olá! Gostaria de um orçamento para: ' + s.name + '.', 'Pedir orçamento no WhatsApp')}
+            <p class="buy__note">Sem pagamento antecipado obrigatório. Valor e prazo finais são confirmados no orçamento.</p>${waNote()}</div>
+          <div class="spec"><h2>Sobre o serviço</h2><p>${esc(s.description)}</p></div>
+          <div class="spec"><h2>Condições</h2><ul>${String(s.conditions || '').split('\n').filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        </div>
+      </div>
+      ${others.length ? section('Outros serviços', null, [L.services(), 'Ver todos'], `<div class="grid grid--svc">${others.map(svcCard).join('')}</div>`) : ''}</div>`;
+      return { kind: 'service', html,
+        meta: base({ title: s.seoTitle || s.name, description: s.metaDescription || seo().trunc(s.summary, 158), canonical: A(P.service(s)), ogImage: ctx.imgUrl ? ctx.imgUrl(s, 0) : '',
+          ld: [seo().ld.service(s, t.name), ldCrumbs(bc)] }) };
+    }
+
+    /* ================= páginas do cliente (sem indexação) ================= */
+    function favoritos() {
+      const list = repo.products().filter(p => isFav(p.id));
+      return { kind: 'favs', html: `<div class="wrap"><div class="page-head"><h1>Favoritos${list.length ? `<sup>(${pad(list.length)})</sup>` : ''}</h1></div><div class="block">` +
+        (list.length ? grid(list) : `<div class="empty"><h2>Nenhum favorito ainda</h2><p>Toque no coração dos produtos para salvá-los aqui.</p><a class="btn btn--lime" href="${L.shop()}">Explorar loja</a></div>`) + '</div></div>',
+        meta: base({ title: 'Favoritos', description: 'Seus produtos favoritos.', canonical: A(P.favs()), robots: 'noindex,follow' }) };
+    }
+    function notFound() {
+      return { kind: 'notfound', status: 404, html: `<div class="wrap"><div class="page-head"><h1>Não encontrado</h1></div><div class="empty"><h2>Esta página não está disponível</h2><a class="btn btn--lime" href="${L.shop()}">Ir para a loja</a> <a class="btn btn--ghost" href="${studio.home}">Estúdio</a></div></div>`,
+        meta: base({ title: 'Página não encontrada', description: 'Página não encontrada.', canonical: '', robots: 'noindex,follow' }) };
+    }
+
+    return { home, categories, category, collection, product, shop, shopCols, shopFilters, results, services, service, favoritos, notFound, card, applyFilters: st => applyFilters(repo, st) };
+  };
+
+  F.renderUtil = { esc, brl, pad, onSale, eff, isFree, pct, SORTS, applyFilters, waLink, plural };
+})();
+
+</script>
+<script>
+/* Loja FEITO DA MARCA — roteador e interações. Compra: botão leva à Kiwify (pagos) ou ao Drive (gratuitos).
+ * Dois modos com o MESMO código de telas (js/render.js):
+ *   • Protótipo (padrão): rotas por hash (#/produto/slug), funciona abrindo o HTML direto do disco.
+ *   • Site pré-renderizado (window.FDM_STATIC = true, gerado por tools/build-static.js): o HTML já vem
+ *     pronto no servidor (conteúdo legível pelo Google sem JavaScript); aqui só "hidratamos" as interações.
+ */
+(function () {
+  const F = window.FDM, S = F.store, U = F.renderUtil;
+  const { esc, brl, pad } = U;
+  const STATIC = !!window.FDM_STATIC;
+  const L = STATIC ? F.seo.links.path : F.seo.links.hash;
+  const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const main = $('#main');
+  const R = F.createRenderer({ repo: S, studio: window.FDM_STUDIO || (STATIC ? { home: '/', about: '/sobre.html' } : undefined), L, isFav: S.isFav, img: (p, i) => F.img(p, i), tile: (o, v) => F.tileImg(o, v) });
+
+  /* ---------- <head> por página: título, descrição, canonical, robots, JSON-LD ---------- */
+  function setMeta(m) {
+    const full = F.seo.fullTitle(m.title || F.config.siteName);
+    document.title = m.title && m.title.includes('FEITO DA MARCA') ? m.title : full;
+    const put = (sel, make, val) => { let el = $(sel); if (!val) { if (el) el.remove(); return; } if (!el) { el = make(); document.head.appendChild(el); } return el; };
+    const meta = (name, content, attr) => { const sel = `meta[${attr || 'name'}="${name}"]`; const el = put(sel, () => { const e = document.createElement('meta'); e.setAttribute(attr || 'name', name); return e; }, content); if (el) el.setAttribute('content', content); };
+    meta('description', m.description); meta('robots', window.FDM_NOINDEX ? 'noindex,nofollow' : m.robots);
+    meta('og:title', document.title, 'property'); meta('og:description', m.description, 'property'); meta('og:image', m.ogImage && /^https?:/.test(m.ogImage) ? m.ogImage : '', 'property');
+    const can = put('link[rel="canonical"]', () => { const e = document.createElement('link'); e.rel = 'canonical'; return e; }, STATIC ? m.canonical : '');
+    if (can) can.href = m.canonical;
+    if (!STATIC) {   // no protótipo (hash) o canonical é do site pré-renderizado; não se aplica
+      $$('script[data-ld]').forEach(s => s.remove());
+      (m.ld || []).forEach(o => { const s = document.createElement('script'); s.type = 'application/ld+json'; s.dataset.ld = '1'; s.textContent = F.seo.ld.str(o); document.head.appendChild(s); });
+    }
+  }
+  const shopState = qs => {
+    const q = qs instanceof URLSearchParams ? qs : new URLSearchParams(qs || '');
+    return { q: q.get('q') || '', cat: q.get('cat') || '', col: q.get('col') || '', sort: q.get('sort') || 'novidades', min: q.get('min') || '', max: q.get('max') || '', free: q.get('free') === '1', sale: q.get('sale') === '1', isNew: q.get('new') === '1' };
+  };
+  const shopQuery = st => {
+    const p = new URLSearchParams();
+    if (st.q) p.set('q', st.q); if (st.cat) p.set('cat', st.cat); if (st.col) p.set('col', st.col);
+    if (st.sort && st.sort !== 'novidades') p.set('sort', st.sort);
+    if (st.min !== '') p.set('min', st.min); if (st.max !== '') p.set('max', st.max);
+    if (st.free) p.set('free', '1'); if (st.sale) p.set('sale', '1'); if (st.isNew) p.set('new', '1');
+    return p.toString();
+  };
+
+  /* ---------- Interações específicas de cada página ---------- */
+  function bindShop(st) {
+    const results = $('#results');
+    function update(push) {
+      const list = R.applyFilters(st);
+      results.innerHTML = R.results(list);
+      $('#colFilter').innerHTML = R.shopCols(st);
+      const cat = st.cat && S.category(st.cat), col = st.col && S.collection(st.col);
+      $('#shopTitle').firstChild.textContent = st.isNew ? 'Novidades' : col ? col.name : cat ? cat.name : st.q ? 'Busca: ' + st.q : 'Loja';
+      $('#shopCount').textContent = `(${pad(list.length)})`;
+      const qs = shopQuery(st);
+      history.replaceState(null, '', (STATIC ? location.pathname : '#/loja') + (qs ? '?' + qs : ''));
+      const e = $('#emptyClear'); if (e) e.onclick = clear;
+    }
+    function clear() { Object.assign(st, { q: '', cat: '', col: '', min: '', max: '', free: false, sale: false, isNew: false }); $('#filters').innerHTML = R.shopFilters(st); $('#sq').value = ''; update(); }
+    $('#filters').addEventListener('change', e => {
+      const n = e.target.name;
+      if (n === 'cat') { st.cat = e.target.value; st.col = ''; }
+      else if (n === 'col') st.col = e.target.value;
+      else if (n === 'free' || n === 'sale' || n === 'isNew') st[n] = e.target.checked;
+      else if (n === 'min' || n === 'max') st[n] = e.target.value;
+      update();
+    });
+    $('#filters').addEventListener('input', e => { if (e.target.name === 'min' || e.target.name === 'max') { st[e.target.name] = e.target.value; update(); } });
+    $('#shopSearch').addEventListener('submit', e => { e.preventDefault(); st.q = $('#sq').value.trim(); update(); });
+    $('#sq').addEventListener('input', e => { st.q = e.target.value.trim(); update(); });
+    $('#sortSel').addEventListener('change', e => { st.sort = e.target.value; update(); });
+    $('#clearFilters').onclick = clear;
+    const eb = $('#emptyClear'); if (eb) eb.onclick = clear;
+    $('#filtersBtn').onclick = e => { const open = $('#filters').classList.toggle('is-open'); e.currentTarget.setAttribute('aria-expanded', open); };
+  }
+  function bindProduct() {
+    const g = $('#gMain'); if (!g) return;
+    $$('.thumb').forEach(b => b.addEventListener('click', () => {
+      g.src = b.dataset.src || b.firstElementChild.src; $$('.thumb').forEach(t => t.setAttribute('aria-current', t === b));
+    }));
+  }
+  function bindQuote() {
+    const f = $('#quoteForm'); if (!f) return;
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const type = S.serviceType(f.type.value), name = f.name.value.trim(), msg = f.msg.value.trim(), err = $('#qErr');
+      if (msg.length < 10) { err.innerHTML = '<div class="alert alert--err">Descreva o pedido com um pouco mais de detalhe.</div>'; f.msg.focus(); return; }
+      err.innerHTML = '';
+      const text = `Olá! Gostaria de um orçamento.\nServiço: ${type.name}\n${name ? 'Nome: ' + name + '\n' : ''}Detalhes: ${msg}`;
+      window.open(U.waLink(S.settings(), text), '_blank', 'noopener');
+      toast('Abrindo o WhatsApp…');
+    });
+  }
+  /* Liga as interações conforme o tipo de página (usado nos dois modos) */
+  function bind(kind, view) {
+    if (kind === 'shop') bindShop(view && view.st ? view.st : shopState(STATIC ? location.search : (location.hash.split('?')[1] || '')));
+    else if (kind === 'product') bindProduct();
+    else if (kind === 'services') bindQuote();
+  }
+
+  /* ---------- Menu e aviso ---------- */
+  function closeMenu() { $('#nav').classList.remove('is-open'); $('#menuBtn').setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }
+  let toastT;
+  function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('is-show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('is-show'), 2200); }
+
+  function refreshCounts() { const f = S.favs().length, fc = $('#favCount'); fc.textContent = f; fc.hidden = !f; }
+  function refreshFavs() {
+    $$('[data-fav]').forEach(b => {
+      const on = S.isFav(b.dataset.fav); b.setAttribute('aria-pressed', on);
+      if (b.classList.contains('fav')) b.setAttribute('aria-label', (on ? 'Remover dos favoritos: ' : 'Favoritar: ') + (S.product(b.dataset.fav) || {}).name);
+      else b.textContent = on ? '♥ Nos favoritos' : '♡ Favoritar';
+    });
+  }
+  function markNav(key, q) {
+    $$('.nav a').forEach(a => {
+      const k = a.dataset.nav;
+      a.classList.toggle('is-active', (k === 'loja' && key === 'loja' && !(q && q.get('new'))) || (k === 'novidades' && key === 'loja' && q && q.get('new')) || k === key || (k === 'categorias' && (key === 'categoria' || key === 'colecao')));
+    });
+  }
+
+  /* ---------- Roteador: uma função de telas para os dois modos (hash no protótipo, caminho no site gerado) ---------- */
+  function viewFor(key, arg, q) {
+    switch (key) {
+      case '': return R.home();
+      case 'loja': return R.shop(shopState(q));
+      case 'categorias': return R.categories();
+      case 'categoria': return R.category(arg);
+      case 'colecao': return R.collection(arg);
+      case 'produto': return R.product(arg);
+      case 'servicos': return arg ? R.service(arg) : R.services();
+      case 'favoritos': return R.favoritos();
+      default: return R.notFound();
+    }
+  }
+  function show(v, key, q, keepScroll) {
+    main.innerHTML = v.html; main.dataset.page = v.kind;
+    setMeta(v.meta); bind(v.kind, v); markNav(key, q); refreshCounts();
+    if (!keepScroll) window.scrollTo(0, 0);
+  }
+  function route(keepScroll) {   // protótipo (#/…)
+    const h = location.hash.replace(/^#/, '') || '/';
+    const [path, qs] = h.split('?'), parts = path.split('/').filter(Boolean).map(decodeURIComponent), q = new URLSearchParams(qs || '');
+    closeMenu();
+    const key = parts[0] || '', arg = parts[1] || '';
+    if (key === 'novidades') { location.replace('#/loja?new=1&sort=novidades'); return; }
+    show(viewFor(key, arg, q), key, q, keepScroll);
+  }
+  function routePath(keepScroll) {   // site gerado (/loja/produto/slug/)
+    const base = F.seo.base(), rel = location.pathname.slice(base.length).split('/').filter(Boolean).map(decodeURIComponent);
+    const key = rel[0] === 'produtos' ? 'loja' : rel[0] || '', q = new URLSearchParams(location.search);
+    show(viewFor(key, rel[1] || '', q), key, q, keepScroll);
+  }
+
+  /* ---------- Eventos globais ---------- */
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-fav]');
+    if (t) { const on = S.toggleFav(t.dataset.fav); toast(on ? 'Adicionado aos favoritos' : 'Removido dos favoritos'); }
+  });
+  $('#menuBtn').addEventListener('click', e => {
+    const nav = $('#nav');
+    if (!nav.classList.contains('is-open')) document.documentElement.style.setProperty('--header-h', Math.round($('#header').getBoundingClientRect().bottom) + 'px');
+    const open = nav.classList.toggle('is-open'); e.currentTarget.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : '';
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+  document.addEventListener('submit', e => {
+    if (['headerSearch', 'mobileSearch', 'heroSearch'].includes(e.target.id)) {
+      e.preventDefault();
+      const v = new FormData(e.target).get('q').toString().trim();
+      location.href = L.shop(v ? 'q=' + encodeURIComponent(v) : '');
+      $('#hq').value = ''; $('#mq').value = '';
+    }
+  });
+
+  let ready = false;
+  window.addEventListener('fdm:change', e => {
+    const type = e.detail.type; refreshCounts();
+    if (type === 'favs') { refreshFavs(); if (main.dataset.page === 'favs') (STATIC ? routePath : route)(true); }
+  });
+
+  /* ---------- Planilha: atualiza a vitrine sozinha (Google Sheets publicado como CSV) ---------- */
+  async function refreshFromSheet() {
+    const cfg = F.config.sheet;
+    if (!F.sheet || !F.sheet.configured(cfg)) return false;
+    try {
+      const { db, warnings } = await F.sheet.load(cfg);
+      warnings.forEach(w => console.warn('[planilha] ' + w));
+      if (STATIC && String(window.FDM_BUILD_HASH) === F.sheet.hash(db)) return false;   // igual ao que foi gerado
+      S.setData(db); return true;
+    } catch (err) { console.warn('[planilha] não foi possível atualizar agora:', err.message); return false; }
+  }
+
+  /* ---------- Início ---------- */
+  if (STATIC) {
+    // HTML já veio pronto do servidor (legível pelo Google): só ligamos as interações.
+    const kind = main.dataset.page;
+    refreshCounts(); refreshFavs();
+    if (kind === 'favs') routePath(true);
+    else if (kind === 'shop' && location.search) routePath(true);
+    else bind(kind);
+    refreshFromSheet().then(changed => { if (changed) routePath(true); });
+  } else {
+    window.addEventListener('hashchange', () => route(false));
+    if (F.sheet && F.sheet.configured(F.config.sheet)) {
+      main.innerHTML = '<div class="wrap"><p class="loading">Carregando a vitrine…</p></div>';
+      refreshFromSheet().then(() => route(false));
+    } else route(false);
+  }
+  F.toast = toast;
+})();
+
+</script>
+</body>
+</html>
