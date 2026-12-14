@@ -1,8 +1,0 @@
-{
-  "appId": "br.com.oficinabordado.nomes",
-  "appName": "Oficina de Bordado",
-  "webDir": "dist",
-  "server": {
-    "androidScheme": "https"
-  }
-}
