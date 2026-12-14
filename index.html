@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oficina de Bordado</title><link rel="stylesheet" href="css/oficina.css"></head>
+<body>
+<main class="wrap">
+<div class="col-prev">
+  <div><span class="tag">Oficina · Bordado</span><h1>Nomes para toalhas,<br>veja os pontos</h1></div>
+  <div><label class="k" for="txt">Nome</label><input id="txt" type="text" maxlength="24" value="Seu nome" autocomplete="off" placeholder="Digite aqui…"></div>
+  <div class="stage" id="stage"><canvas id="cv" aria-label="Prévia dos pontos"></canvas><div class="dim" id="dim">–</div><div class="hint" id="hint" hidden>Digite um nome</div></div>
+  <div class="tg"><label><input type="checkbox" id="vPts">Entrada/saída da agulha</label><label><input type="checkbox" id="vUnd" checked>Underlay</label><label><input type="checkbox" id="vOrd">Ordem de execução</label></div>
+  <div><div class="k">Letra individual</div><div class="grid" id="letras"></div></div>
+</div>
+<div class="col-ctl">
+  <div><div class="k" id="kf">Fonte</div><div class="grid" id="fonts" role="radiogroup" aria-labelledby="kf"></div></div>
+  <div><div class="k">Altura da letra</div><div class="grid" id="chips" style="margin-bottom:12px"></div><div class="row"><input id="size" type="range" min="5" max="80" step="1" value="20" aria-label="Altura em mm"><span class="val" id="sizev"></span></div></div>
+  <div class="two"><div><div class="k">Largura</div><div class="row"><input id="larg" type="range" min="60" max="140" step="1" value="100" aria-label="Largura proporcional"><span class="val" id="largv"></span></div></div>
+  <div><div class="k">Espaço entre letras</div><div class="row"><input id="trk" type="range" min="-1" max="4" step="0.1" value="0" aria-label="Ajuste de espaçamento"><span class="val" id="trkv"></span></div></div></div>
+  <div><label class="k" for="perfil">Perfil de tecido</label><select id="perfil"></select><p class="note" id="pnota"></p></div>
+  <div><div class="k" id="kt">Tipo de ponto</div><div class="grid" id="tipo" role="radiogroup" aria-labelledby="kt"></div></div>
+  <div><div class="k" id="kd">Densidade</div><div class="grid" id="dens" role="radiogroup" aria-labelledby="kd"></div></div>
+  <div class="adv"><label>Linhas (mm)<input id="aEsp" type="number" step="0.01" min="0.15"></label><label>Compens. (mm)<input id="aComp" type="number" step="0.05"></label><label>Underlay<input id="aUnd" type="checkbox"></label></div>
+  <div><div class="k" id="kc">Cor do fio</div><div class="grid" id="sws" role="radiogroup" aria-labelledby="kc"></div></div>
+  <div><label class="k" for="hoopsel">Bastidor</label><select id="hoopsel"></select></div>
+  <div><div class="k">O que vai gastar</div><div class="res" id="res">
+    <div class="big"><div class="n" id="rPts">–</div><div class="l">Pontos</div></div>
+    <div><div class="n" id="rTop">–</div><div class="l">Fio de cima</div></div><div><div class="n" id="rBob">–</div><div class="l">Fio da bobina</div></div>
+    <div><div class="n" id="rTime">–</div><div class="l">Tempo</div></div><div><div class="n" id="rTrim">–</div><div class="l">Cortes</div></div><div><div class="n" id="rSize">–</div><div class="l">Tamanho</div></div></div>
+    <p class="note" id="rCam"></p></div>
+  <div id="warns"></div>
+  <div><div class="k">Exportar</div><div class="dl">
+    <button type="button" data-f="pes" aria-disabled="true">.PES<small>Brother · aguarda o ZigZag</small></button>
+    <button type="button" data-f="dst" aria-disabled="true">.DST<small>aguarda o ZigZag</small></button>
+    <button type="button" data-f="exp" aria-disabled="true">.EXP<small>aguarda o ZigZag</small></button>
+    <button type="button" id="bSvg">.SVG<small>para abrir no ZigZag</small></button></div>
+    <p class="status" id="status" role="status" aria-live="polite"></p></div>
+  <div><div class="k">Projetos</div><input id="pnome" type="text" placeholder="Nome do projeto" style="font-size:16px;padding:10px;margin-bottom:10px">
+    <div class="grid"><button type="button" class="opt" id="pSalvar">Salvar</button><button type="button" class="opt" id="pBaixar">Baixar .json</button><label class="opt" style="cursor:pointer">Importar<input id="pImp" type="file" accept=".json" hidden></label></div>
+    <div class="two" style="margin-top:10px"><select id="plist"></select><div class="grid"><button type="button" class="opt" id="pAbrir">Abrir</button><button type="button" class="opt" id="pExcluir">Excluir</button></div></div></div>
+</div></main>
+<footer style="max-width:1040px;margin:28px auto 0">Funciona offline. Fontes: Bebas Neue, Oswald, Staatliches, Righteous, Fredoka e outras (licença OFL). A prévia usa um motor provisório até o ZigZag (Apache-2.0) ser conectado.</footer>
+<script src="js/dados-fontes.js"></script><script src="js/motor-provisorio.js"></script><script src="js/oficina-validador.js"></script><script src="js/oficina-controlador.js"></script><script src="js/oficina-exportador.js"></script><script src="js/interface.js"></script>
+</body></html>
