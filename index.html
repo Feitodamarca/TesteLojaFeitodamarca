@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f0e8">
+<title>Oficina — Nomes para Bordar</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-mark">O</div>
+  <div><div class="eyebrow">OFICINA DE BORDADO</div><div class="brand-name">Nomes para bordar</div></div>
+  <button class="icon-button" id="saveBtn" aria-label="Salvar projeto">↧</button>
+</header>
+<main>
+  <section class="intro"><p class="eyebrow">SEU PRÓXIMO BORDADO</p><h1>Um nome,<br><em>feito com cuidado.</em></h1><p class="sub">Prepare nomes para toalhas de lavabo com medidas e parâmetros consistentes.</p></section>
+  <section class="panel">
+    <div class="section-head"><span class="step">01</span><div><h2>Nome do bordado</h2><p>Digite exatamente como deve ser bordado.</p></div></div>
+    <label for="nameInput">NOME OU TEXTO</label><input id="nameInput" maxlength="18" value="Helena" autocomplete="off" placeholder="Ex.: Helena"><div class="counter"><span id="charCount">6</span>/18 caracteres</div>
+  </section>
+  <section class="panel">
+    <div class="section-head"><span class="step">02</span><div><h2>Estilo das letras</h2><p>Fontes locais e selecionadas para nomes.</p></div></div>
+    <div class="font-grid" id="fontGrid">
+      <button class="font-choice selected" data-font="serif"><span class="font-sample serif">Aa</span><b>Clássica</b><small>Serifada</small></button>
+      <button class="font-choice" data-font="script"><span class="font-sample script">Aa</span><b>Manuscrita</b><small>Delicada</small></button>
+      <button class="font-choice" data-font="sans"><span class="font-sample sans">Aa</span><b>Moderna</b><small>Limpa</small></button>
+      <button class="font-choice" data-font="round"><span class="font-sample round">Aa</span><b>Suave</b><small>Arredondada</small></button>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="section-head"><span class="step">03</span><div><h2>Medidas e ponto</h2><p>Parâmetros em milímetros.</p></div></div>
+    <div class="two-fields">
+      <div><label for="width">LARGURA</label><div class="unit-input"><input id="width" type="number" min="10" max="180" step="1" value="75"><span>mm</span></div></div>
+      <div><label for="height">ALTURA</label><div class="unit-input"><input id="height" type="number" min="5" max="40" step="0.5" value="12"><span>mm</span></div></div>
+    </div>
+    <label for="stitch">TIPO DE PONTO</label><select id="stitch"><option value="satin">Ponto cheio (satin)</option><option value="run">Ponto corrido</option></select>
+    <div class="two-fields">
+      <div><label for="spacing">ESPAÇAMENTO</label><div class="unit-input"><input id="spacing" type="number" min="0.2" max="1.2" step="0.05" value="0.45"><span>mm</span></div></div>
+      <div><label for="comp">COMPENSAÇÃO</label><div class="unit-input"><input id="comp" type="number" min="0" max="1" step="0.05" value="0"><span>mm</span></div></div>
+    </div>
+    <p class="hint">Parâmetros iniciais para teste. A amostra precisa ser bordada e conferida no tecido real.</p>
+  </section>
+  <section class="panel">
+    <div class="section-head"><span class="step">04</span><div><h2>Prévia do bordado</h2><p>Quando o motor estiver carregado, exibiremos os pontos calculados.</p></div></div>
+    <div class="fabric"><div class="hoop"><div id="previewName" class="preview-name serif">Helena</div></div></div>
+    <div class="preview-note"><span class="dot"></span><span id="previewStatus">Prévia tipográfica. Ainda não é simulação de pontos.</span></div>
+    <div id="engineStatus" class="engine-status">Motor de bordado: aguardando inicialização.</div>
+  </section>
+  <section class="actions">
+    <button class="primary" id="saveBottom">Salvar projeto</button>
+    <button class="secondary" id="exportBtn">Gerar arquivo PES</button>
+    <p id="status" role="status">Projeto local pronto para edição.</p>
+  </section>
+</main>
+<footer>OFICINA <span>·</span> NOMES PARA TOALHAS</footer>
+<script type="module" src="/src/main.js"></script>
+</body></html>
